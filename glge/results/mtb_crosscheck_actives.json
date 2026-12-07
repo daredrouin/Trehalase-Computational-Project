@@ -1,0 +1,70 @@
+{
+  "4U33": [
+    {
+      "id": "MCP",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -7.629,
+      "score": 7.629,
+      "poses_file": "results/docking_4u33_actives/MCP_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -7.535,
+      "score": 7.535,
+      "poses_file": "results/docking_4u33_actives/DDGIM_poses.pdbqt"
+    },
+    {
+      "id": "MALTOSE",
+      "label": 1,
+      "activity_class": "crystallographic_binder",
+      "vina_kcal_mol": -7.633,
+      "score": 7.633,
+      "poses_file": "results/docking_4u33_actives/MALTOSE_poses.pdbqt"
+    },
+    {
+      "id": "GPM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -7.058,
+      "score": 7.058,
+      "poses_file": "results/docking_4u33_actives/GPM_poses.pdbqt"
+    }
+  ],
+  "4U3C": [
+    {
+      "id": "MCP",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -5.518,
+      "score": 5.518,
+      "poses_file": "results/docking_4u3c_actives/MCP_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -4.677,
+      "score": 4.677,
+      "poses_file": "results/docking_4u3c_actives/DDGIM_poses.pdbqt"
+    },
+    {
+      "id": "MALTOSE",
+      "label": 1,
+      "activity_class": "crystallographic_binder",
+      "vina_kcal_mol": -5.059,
+      "score": 5.059,
+      "poses_file": "results/docking_4u3c_actives/MALTOSE_poses.pdbqt"
+    },
+    {
+      "id": "GPM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -4.541,
+      "score": 4.541,
+      "poses_file": "results/docking_4u3c_actives/GPM_poses.pdbqt"
+    }
+  ]
+}

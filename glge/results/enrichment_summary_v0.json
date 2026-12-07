@@ -1,0 +1,56 @@
+{
+  "enrichment_4u31": {
+    "n": 64,
+    "n_actives": 4,
+    "n_decoys": 60,
+    "EF_1pct": 0.0,
+    "EF_5pct": 0.0,
+    "EF_10pct": 0.0,
+    "ROC_AUC": 0.5666666666666667,
+    "BEDROC_alpha20_approx": 0.0005102085578779662,
+    "receptor": "4U31",
+    "n_library": 64,
+    "caveats": [
+      "n_actives=4 is tiny \u2014 EF/AUC are unstable and illustrative only.",
+      "Published GlgE inhibitors are weak (~\u00b5M).",
+      "Custom property-matched decoys (not DUD-E).",
+      "Vina is limited for polar carbohydrates.",
+      "No MD."
+    ],
+    "pose_recovery": {
+      "MCP_vs_4U31_chainC": {
+        "rmsd_A": 1.659,
+        "n_xtal_heavy": 27,
+        "n_dock_heavy": 27,
+        "note": "Hungarian+Kabsch heavy-atom RMSD; MCP SMILES vs split GPM+GLC crystal"
+      },
+      "DDGIM_vs_4U2Y": {
+        "rmsd_A": 1.592,
+        "n_xtal_heavy": 22,
+        "n_dock_heavy": 22,
+        "vina_kcal_mol": -7.871,
+        "note": "CCD RZM SMILES redocked to 4U2Y"
+      }
+    }
+  },
+  "mtb_crosscheck": {
+    "4U33": {
+      "MCP": -7.629,
+      "DDGIM": -7.535,
+      "MALTOSE": -7.633,
+      "GPM": -7.058
+    },
+    "4U3C": {
+      "MCP": -5.518,
+      "DDGIM": -4.677,
+      "MALTOSE": -5.059,
+      "GPM": -4.541
+    }
+  },
+  "paths": {
+    "scores": "results/docking_4u31/scores_v0.tsv",
+    "metrics": "results/docking_4u31/metrics_v0.json",
+    "roc": "figures/glge_4u31_roc.png",
+    "hist": "figures/glge_4u31_score_hist.png"
+  }
+}
