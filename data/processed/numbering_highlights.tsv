@@ -1,0 +1,7 @@
+feature	uniprot	mycobrowser	aa
+N-term_start_UniProt	1		M
+MycoBrowser_start	39	1	M
+Asp340_pocket	340	302	D
+Asp420_pocket	420	382	D
+Glu467_catalytic_hyp	467	429	E
+C-terminus	680	642	M

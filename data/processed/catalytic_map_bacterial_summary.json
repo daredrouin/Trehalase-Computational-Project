@@ -1,0 +1,360 @@
+{
+  "locked_stance": {
+    "Glu467": "lead_catalytic_hypothesis",
+    "Asp340_Asp420": "pocket_lining_only",
+    "note": "Dare-approved; not changed unless evidence overturns (would require report)"
+  },
+  "bacterial_gh15_like_trehalase_alignments": {
+    "A0R0W9": {
+      "pdb": "data/raw/templates_bacterial/AF-A0R0W9-F1-model_v6.pdb",
+      "identity": 0.8593,
+      "n_identical_ca_pairs": 574,
+      "ca_rmsd_identical": 31.499,
+      "Glu467_maps_to": 455,
+      "Glu467_maps_to_Glu": true,
+      "acids_near_E467_in_other_frame": [
+        {
+          "other_resi": 415,
+          "other_aa": "D",
+          "mapped_mtb_resi": 427,
+          "dist_to_mtb_E467_A": 7.66
+        },
+        {
+          "other_resi": 342,
+          "other_aa": "D",
+          "mapped_mtb_resi": 354,
+          "dist_to_mtb_E467_A": 7.73
+        },
+        {
+          "other_resi": 346,
+          "other_aa": "D",
+          "mapped_mtb_resi": 358,
+          "dist_to_mtb_E467_A": 9.27
+        },
+        {
+          "other_resi": 344,
+          "other_aa": "E",
+          "mapped_mtb_resi": 356,
+          "dist_to_mtb_E467_A": 10.26
+        }
+      ]
+    },
+    "A0A1X2F6V6": {
+      "pdb": "data/raw/templates_bacterial/AF-A0A1X2F6V6-F1.pdb",
+      "identity": 0.9184,
+      "n_identical_ca_pairs": 619,
+      "ca_rmsd_identical": 23.083,
+      "Glu467_maps_to": 465,
+      "Glu467_maps_to_Glu": true,
+      "acids_near_E467_in_other_frame": [
+        {
+          "other_resi": 418,
+          "other_aa": "D",
+          "mapped_mtb_resi": 420,
+          "dist_to_mtb_E467_A": 6.84
+        },
+        {
+          "other_resi": 338,
+          "other_aa": "D",
+          "mapped_mtb_resi": 340,
+          "dist_to_mtb_E467_A": 8.66
+        },
+        {
+          "other_resi": 425,
+          "other_aa": "D",
+          "mapped_mtb_resi": 427,
+          "dist_to_mtb_E467_A": 10.25
+        },
+        {
+          "other_resi": 451,
+          "other_aa": "E",
+          "mapped_mtb_resi": 453,
+          "dist_to_mtb_E467_A": 11.23
+        }
+      ]
+    },
+    "A0A2G8BGI1": {
+      "pdb": "data/raw/templates_bacterial/AF-A0A2G8BGI1-F1.pdb",
+      "identity": 0.8801,
+      "n_identical_ca_pairs": 587,
+      "ca_rmsd_identical": 22.201,
+      "Glu467_maps_to": 454,
+      "Glu467_maps_to_Glu": true,
+      "acids_near_E467_in_other_frame": [
+        {
+          "other_resi": 407,
+          "other_aa": "D",
+          "mapped_mtb_resi": 420,
+          "dist_to_mtb_E467_A": 6.88
+        },
+        {
+          "other_resi": 327,
+          "other_aa": "D",
+          "mapped_mtb_resi": 340,
+          "dist_to_mtb_E467_A": 8.93
+        },
+        {
+          "other_resi": 454,
+          "other_aa": "E",
+          "mapped_mtb_resi": 467,
+          "dist_to_mtb_E467_A": 11.25
+        },
+        {
+          "other_resi": 440,
+          "other_aa": "E",
+          "mapped_mtb_resi": 453,
+          "dist_to_mtb_E467_A": 11.7
+        }
+      ]
+    }
+  },
+  "fungal_1gai_reference": {
+    "identity_to_mtb_gh15_window": 0.1954,
+    "map": {
+      "acid_base": {
+        "template_resi": 179,
+        "mtb_resi": 467,
+        "mtb_aa": "E"
+      },
+      "catalytic_base": {
+        "template_resi": 400,
+        "mtb_resi": 546,
+        "mtb_aa": "T"
+      }
+    },
+    "note": "Distant fungal GH15 glucoamylase; Glu179\u2192Glu467 supported; Glu400 map historically weak (Thr546)."
+  },
+  "glu400_equivalent_assessment": {
+    "decision": "drop_settled_Glu400_equivalent_claim",
+    "residue": null,
+    "rationale": "Fungal 1GAI Glu400 does not map to a matching Glu/Asp in Mtb (Thr546 mismatch). Bacterial GH15-like trehalase AF overlays support Glu467 strongly but do not converge on a single second carboxylate with both high structural votes and dyad-like geometry. Conserved acids Asp462/Asp583/Glu471 remain open secondary hypotheses only. Asp340/Asp420 stay pocket lining (locked). We therefore DROP any settled Glu400-equivalent assignment for this methods note.",
+    "open_secondary_acids": [
+      {
+        "resi": 583,
+        "aa": "D",
+        "dist": 8.42,
+        "cons": 1.0,
+        "votes": 0
+      },
+      {
+        "resi": 462,
+        "aa": "D",
+        "dist": 8.83,
+        "cons": 1.0,
+        "votes": 0
+      },
+      {
+        "resi": 471,
+        "aa": "E",
+        "dist": 10.7,
+        "cons": 1.0,
+        "votes": 0
+      }
+    ]
+  },
+  "conclusion": {
+    "Glu467": {
+      "status": "strengthened_lead_catalytic_hypothesis",
+      "bacterial_AF_identity_range": [
+        0.8593,
+        0.9184,
+        0.8801
+      ],
+      "maps_to_Glu_in_all_bacterial_AF": true,
+      "n_bacterial_AF_checked": 3
+    },
+    "Asp340_Asp420": {
+      "status": "unchanged_locked_pocket_lining_only",
+      "overturned": false
+    },
+    "Glu400_equivalent": "drop_settled_Glu400_equivalent_claim"
+  },
+  "conservation_table": [
+    {
+      "uniprot_resi": 337,
+      "aa": "W",
+      "role": "context",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "W": 17
+      },
+      "ca_dist_to_E467": 11.62,
+      "plddt": 94.06,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 339,
+      "aa": "R",
+      "role": "context",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "R": 17
+      },
+      "ca_dist_to_E467": 11.73,
+      "plddt": 89.06,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 340,
+      "aa": "D",
+      "role": "locked_pocket_lining",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "D": 17
+      },
+      "ca_dist_to_E467": 12.88,
+      "plddt": 82.88,
+      "bacterial_struct_votes": 2
+    },
+    {
+      "uniprot_resi": 358,
+      "aa": "D",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "D": 17
+      },
+      "ca_dist_to_E467": 27.03,
+      "plddt": 82.69,
+      "bacterial_struct_votes": 1
+    },
+    {
+      "uniprot_resi": 420,
+      "aa": "D",
+      "role": "locked_pocket_lining",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "D": 17
+      },
+      "ca_dist_to_E467": 10.67,
+      "plddt": 92.81,
+      "bacterial_struct_votes": 2
+    },
+    {
+      "uniprot_resi": 441,
+      "aa": "E",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 0.706,
+      "myco_n": 17,
+      "counts": {
+        "D": 5,
+        "E": 12
+      },
+      "ca_dist_to_E467": 32.22,
+      "plddt": 80.56,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 462,
+      "aa": "D",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "D": 17
+      },
+      "ca_dist_to_E467": 8.83,
+      "plddt": 95.25,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 466,
+      "aa": "W",
+      "role": "context",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "W": 17
+      },
+      "ca_dist_to_E467": 3.85,
+      "plddt": 93.19,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 467,
+      "aa": "E",
+      "role": "lead_catalytic",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "E": 17
+      },
+      "ca_dist_to_E467": 0.0,
+      "plddt": 91.12,
+      "bacterial_struct_votes": 1
+    },
+    {
+      "uniprot_resi": 471,
+      "aa": "E",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "E": 17
+      },
+      "ca_dist_to_E467": 10.7,
+      "plddt": 88.44,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 546,
+      "aa": "T",
+      "role": "context",
+      "conservation_frac": 0.882,
+      "myco_n": 17,
+      "counts": {
+        "T": 15,
+        "L": 1,
+        "V": 1
+      },
+      "ca_dist_to_E467": 20.18,
+      "plddt": 92.88,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 566,
+      "aa": "E",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "E": 17
+      },
+      "ca_dist_to_E467": 22.77,
+      "plddt": 96.38,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 580,
+      "aa": "E",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 0.941,
+      "myco_n": 17,
+      "counts": {
+        "E": 16,
+        "Q": 1
+      },
+      "ca_dist_to_E467": 16.27,
+      "plddt": 87.81,
+      "bacterial_struct_votes": 0
+    },
+    {
+      "uniprot_resi": 583,
+      "aa": "D",
+      "role": "second_carboxylate_candidate",
+      "conservation_frac": 1.0,
+      "myco_n": 17,
+      "counts": {
+        "D": 17
+      },
+      "ca_dist_to_E467": 8.42,
+      "plddt": 85.06,
+      "bacterial_struct_votes": 0
+    }
+  ]
+}
