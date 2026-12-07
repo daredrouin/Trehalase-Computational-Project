@@ -1,0 +1,204 @@
+{
+  "query": {
+    "pdb": "data/raw/AF-P71741-F1-model_v6.pdb",
+    "gh15_window": [
+      292,
+      603
+    ],
+    "gh15_length": 312
+  },
+  "template_catalytic_reference": {
+    "source": "1GAI SITE SB1 (D-gluco-dihydroacarbose complex)",
+    "Glu179": "acid/base (classic GH15)",
+    "Glu400": "catalytic base",
+    "uniprot_note": "UniProt AMYG entries list active sites at 200/203 (full precursor numbering); PDB mature-chain catalytic pair is Glu179/Glu400."
+  },
+  "templates": {
+    "1GAI": {
+      "n_template_residues": 472,
+      "sequence_identity_to_mtb_gh15": 0.1954,
+      "n_aligned_columns": 307,
+      "n_identical_ca_pairs_for_rmsd": 60,
+      "ca_rmsd_identical_pairs": 20.115,
+      "catalytic_sequence_map": {
+        "acid_base": {
+          "template_resi": 179,
+          "template_resname": "Glu",
+          "mtb_resi": 467,
+          "mtb_resname": "Glu",
+          "match_aa": true
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "template_resname": "Glu",
+          "mtb_resi": 546,
+          "mtb_resname": "Thr",
+          "match_aa": false
+        }
+      },
+      "catalytic_structural_nearest": {
+        "acid_base": {
+          "template_resi": 179,
+          "nearest_mtb_resi": 467,
+          "nearest_mtb_resname": "Glu",
+          "distance_A": 2.6,
+          "sequence_mapped_mtb": 467
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "nearest_mtb_resi": 594,
+          "nearest_mtb_resname": "Ile",
+          "distance_A": 3.71,
+          "sequence_mapped_mtb": 546
+        }
+      }
+    },
+    "1AGM": {
+      "n_template_residues": 470,
+      "sequence_identity_to_mtb_gh15": 0.1954,
+      "n_aligned_columns": 307,
+      "n_identical_ca_pairs_for_rmsd": 60,
+      "ca_rmsd_identical_pairs": 20.001,
+      "catalytic_sequence_map": {
+        "acid_base": {
+          "template_resi": 179,
+          "template_resname": "Glu",
+          "mtb_resi": 467,
+          "mtb_resname": "Glu",
+          "match_aa": true
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "template_resname": "Glu",
+          "mtb_resi": 546,
+          "mtb_resname": "Thr",
+          "match_aa": false
+        }
+      },
+      "catalytic_structural_nearest": {
+        "acid_base": {
+          "template_resi": 179,
+          "nearest_mtb_resi": 467,
+          "nearest_mtb_resname": "Glu",
+          "distance_A": 2.37,
+          "sequence_mapped_mtb": 467
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "nearest_mtb_resi": 594,
+          "nearest_mtb_resname": "Ile",
+          "distance_A": 2.88,
+          "sequence_mapped_mtb": 546
+        }
+      }
+    },
+    "1DOG": {
+      "n_template_residues": 470,
+      "sequence_identity_to_mtb_gh15": 0.1954,
+      "n_aligned_columns": 307,
+      "n_identical_ca_pairs_for_rmsd": 60,
+      "ca_rmsd_identical_pairs": 20.0,
+      "catalytic_sequence_map": {
+        "acid_base": {
+          "template_resi": 179,
+          "template_resname": "Glu",
+          "mtb_resi": 467,
+          "mtb_resname": "Glu",
+          "match_aa": true
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "template_resname": "Glu",
+          "mtb_resi": 546,
+          "mtb_resname": "Thr",
+          "match_aa": false
+        }
+      },
+      "catalytic_structural_nearest": {
+        "acid_base": {
+          "template_resi": 179,
+          "nearest_mtb_resi": 467,
+          "nearest_mtb_resname": "Glu",
+          "distance_A": 2.46,
+          "sequence_mapped_mtb": 467
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "nearest_mtb_resi": 594,
+          "nearest_mtb_resname": "Ile",
+          "distance_A": 2.77,
+          "sequence_mapped_mtb": 546
+        }
+      }
+    },
+    "1AYX": {
+      "n_template_residues": 492,
+      "sequence_identity_to_mtb_gh15": 0.1812,
+      "n_aligned_columns": 309,
+      "n_identical_ca_pairs_for_rmsd": 56,
+      "ca_rmsd_identical_pairs": 11.831,
+      "catalytic_sequence_map": {
+        "acid_base": {
+          "template_resi": 179,
+          "template_resname": "Phe",
+          "mtb_resi": 436,
+          "mtb_resname": "Arg",
+          "match_aa": false
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "mtb_resi": null,
+          "note": "unaligned"
+        }
+      },
+      "catalytic_structural_nearest": {
+        "acid_base": {
+          "template_resi": 179,
+          "nearest_mtb_resi": 371,
+          "nearest_mtb_resname": "Asn",
+          "distance_A": 1.01,
+          "sequence_mapped_mtb": 436
+        },
+        "catalytic_base": {
+          "template_resi": 400,
+          "nearest_mtb_resi": 565,
+          "nearest_mtb_resname": "Asp",
+          "distance_A": 6.2,
+          "sequence_mapped_mtb": null
+        }
+      }
+    }
+  },
+  "consensus_mtb_catalytic_map": {
+    "acid_base_mtb": 467,
+    "catalytic_base_mtb": 546,
+    "acid_base_mtb_resname": "Glu",
+    "catalytic_base_mtb_resname": "Thr"
+  },
+  "asp340_asp420_assessment": {
+    "prior_candidates": [
+      340,
+      420
+    ],
+    "gh15_mapped_acid_base": 467,
+    "gh15_mapped_catalytic_base": 546,
+    "Asp340_vs_mapped": {
+      "dist_to_acid_base_CA": 12.88,
+      "dist_to_catalytic_base_CA": 14.93,
+      "is_mapped_catalytic": false
+    },
+    "Asp420_vs_mapped": {
+      "dist_to_acid_base_CA": 10.67,
+      "dist_to_catalytic_base_CA": 12.06,
+      "is_mapped_catalytic": false
+    },
+    "conclusion": "Sequence/structure mapping from GH15 templates places the Glu179-equivalent near Mtb Glu467. Glu400-equivalent maps near Mtb Thr546. Asp340 is NOT the direct GH15 catalytic map; CA distances to mapped sites: acid/base=12.88, cat.base=14.93 \u00c5. Asp420 is NOT the direct GH15 catalytic map; CA distances to mapped sites: acid/base=10.67, cat.base=12.06 \u00c5. Asp340/Asp420 remain pocket-lining acidic residues of interest for docking contacts but should not be labeled catalytic without matching the GH15 map (or experimental mutagenesis)."
+  },
+  "refined_conclusion": {
+    "primary_catalytic_hypothesis": "Glu467 (maps to GH15 Glu179 across 1GAI/1AGM/1DOG; pLDDT 91.1)",
+    "secondary_catalytic_hypothesis": "Unresolved by fungal GH15 Glu400 map (Thr546 mismatch). Nearby acids Asp583 (8.4\u00c5), Glu471, Asp462 are candidates for follow-up.",
+    "asp340_asp420": "Pocket-lining acids from cavity scan; NOT the GH15 Glu179/Glu400 map. Retain as contact residues for docking interpretation.",
+    "sequence_identity_to_fungal_GH15": "~18\u201320% \u2014 fold homology is remote; treat maps as hypotheses.",
+    "ca_rmsd_note": "High global CA RMSD on identical pairs (~12\u201320\u00c5) reflects remote homology; local Glu179\u2192Glu467 structural agreement after fit remains the strongest signal."
+  }
+}

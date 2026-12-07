@@ -1,0 +1,49 @@
+{
+  "model_pdb": "data/raw/AF-P71741-F1-model_v6.pdb",
+  "n_residues": 680,
+  "mean_plddt": 88.77236764705883,
+  "median_plddt": 96.0,
+  "min_plddt": 25.91,
+  "max_plddt": 98.81,
+  "fraction_very_high_ge90": 0.7470588235294118,
+  "fraction_confident_ge70": 0.9044117647058824,
+  "fraction_low_50_70": 0.013235294117647059,
+  "fraction_very_low_lt50": 0.08235294117647059,
+  "alphafold_api_globalMetricValue": 88.75,
+  "alphafold_api_version": 6,
+  "alphafold_api_fractions": {
+    "very_high": 0.747,
+    "confident": 0.157,
+    "low": 0.013,
+    "very_low": 0.082
+  },
+  "confidence_json": "data/raw/AF-P71741-F1-confidence_v6.json",
+  "domains": {
+    "TREH_N (PF19291)": {
+      "start": 52,
+      "end": 128,
+      "mean_plddt": 97.26480519480519,
+      "median_plddt": 97.5,
+      "fraction_ge70": 1.0,
+      "fraction_ge90": 1.0
+    },
+    "GH15-like (PF00723 / IPR011613)": {
+      "start": 292,
+      "end": 603,
+      "mean_plddt": 92.41419871794871,
+      "median_plddt": 94.94,
+      "fraction_ge70": 0.9871794871794872,
+      "fraction_ge90": 0.7307692307692307
+    },
+    "6-hairpin glycosidase SF (IPR008928)": {
+      "start": 262,
+      "end": 660,
+      "mean_plddt": 93.2284962406015,
+      "median_plddt": 95.81,
+      "fraction_ge70": 0.9899749373433584,
+      "fraction_ge90": 0.7844611528822055
+    }
+  },
+  "nterm_1_38_mean_plddt": 32.49,
+  "mycobrowser_mapped_39_680_mean_plddt": 92.10372274143302
+}

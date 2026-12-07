@@ -1,0 +1,4 @@
+ligand	role	best_affinity_kcal_mol	n_poses	center_xyz	box_size	poses_file
+alpha_alpha_trehalose	native_substrate	-6.7	10	[-9.121, 9.798, 8.725]	[22.0, 22.0, 22.0]	data/processed/docking/alpha_alpha_trehalose_poses.pdbqt
+maltose	negative_control	-6.011	7	[-9.121, 9.798, 8.725]	[22.0, 22.0, 22.0]	data/processed/docking/maltose_poses.pdbqt
+glucose	product_fragment	-6.281	10	[-9.121, 9.798, 8.725]	[22.0, 22.0, 22.0]	data/processed/docking/glucose_poses.pdbqt

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.pse
+.DS_Store
+.env
+.venv/
+venv/
+data/processed/*.ckp.gz
+data/processed/*.model.gz
+data/processed/docking/*.mol

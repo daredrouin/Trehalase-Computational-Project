@@ -1,0 +1,10 @@
+mtb_resi	resname	role	support	plddt
+467	Glu	GH15_Glu179_equivalent_primary	1GAI/1AGM/1DOG seq+struct consensus	91.12
+583	Asp	putative_second_acid_near_Glu467	geometry_near_primary_map_8.4A	85.06
+471	Glu	acidic_neighbor_WE_motif_region	adjacent_to_Glu467_in_sequence	88.44
+340	Asp	pocket_lining_acidic_not_catalytic_map	grid_pocket_scan	82.88
+420	Asp	pocket_lining_acidic_not_catalytic_map	grid_pocket_scan	92.81
+339	Arg	pocket_lining	grid_pocket_scan	89.06
+466	Trp	pocket_context_W_before_E467	GH15_SB-like_aromatic	93.19
+337	Trp	pocket_lining	grid_pocket_scan	94.06
+546	Thr	weak_Glu400_sequence_map_unlikely	global_aln_only_AA_mismatch	92.88

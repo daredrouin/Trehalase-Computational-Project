@@ -1,0 +1,21 @@
+accession	entry_name	gene	organism	length	role	include_in_v1_msa
+P71741	TREH_MYCTU	Rv2402	Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)	680	focal	yes
+A0R0W9	TREH_MYCS2	MSMEG_4535	Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)	668	biochem_ortholog	yes
+A0A132PJP3	A0A132PJP3_9MYCO	AFM11_20545	Mycolicibacterium wolinskyi	671	mycobacterial_ortholog	yes
+A0A172UV01	A0A172UV01_9MYCO	A7U43_12590	Mycobacterium adipatum	662	mycobacterial_ortholog	yes
+A0A1E3T5F2	A0A1E3T5F2_9MYCO	BHQ21_03650	Mycobacterium sherrisii	679	mycobacterial_ortholog	yes
+A0A1E8Q2F8	A0A1E8Q2F8_9MYCO	BEL07_18565	Mycolicibacterium grossiae	653	mycobacterial_ortholog	yes
+A0A1W9Z2G7	A0A1W9Z2G7_MYCBA	BST17_05280	Mycolicibacterium bacteremicum	662	mycobacterial_ortholog	yes
+A0A1X0BXK6	A0A1X0BXK6_MYCCF	MCEL_02230	Mycolicibacterium celeriflavum	678	mycobacterial_ortholog	yes
+A0A1X1SYA9	A0A1X1SYA9_9MYCO	MCNS_35710	Mycobacterium conspicuum	691	mycobacterial_ortholog	yes
+A0A1X1YPY4	A0A1X1YPY4_9MYCO	AWC16_05625	Mycolicibacter longobardus	683	mycobacterial_ortholog	yes
+A0A1X2AIX8	A0A1X2AIX8_9MYCO	AWB91_03915	Mycobacterium paraense	683	mycobacterial_ortholog	yes
+A0A1X2F6V6	A0A1X2F6V6_MYCSZ	AWC27_21195	Mycobacterium szulgai	678	mycobacterial_ortholog	yes
+A0A255DHQ2	A0A255DHQ2_9MYCO	CG716_16320	Mycolicibacterium sphagni	670	mycobacterial_ortholog	yes
+A0A2G8BGI1	A0A2G8BGI1_9MYCO	MHEC_17930	Mycobacterium heckeshornense	667	mycobacterial_ortholog	yes
+A0A2U3PDR0	A0A2U3PDR0_9MYCO	MNAB215_4020	Mycobacterium numidiamassiliense	682	mycobacterial_ortholog	yes
+A0A318HK30	A0A318HK30_9MYCO	C8E89_104189	Mycolicibacterium moriokaense	680	mycobacterial_ortholog	yes
+A0A3E1HKU9	A0A3E1HKU9_9MYCO	MUBE_00150	Mycobacterium uberis	682	mycobacterial_ortholog	yes
+P13482	TREA_ECOLI	treA	Escherichia coli (strain K12)	565	outgroup	yes
+P62601	TREF_ECOLI	treF	Escherichia coli (strain K12)	549	outgroup	yes
+Q9I165	TREA_PSEAE	treA	Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)	545	outgroup	yes

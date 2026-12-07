@@ -1,0 +1,14 @@
+# Option A — Rv2402 structure / comparative map (no MD)
+rdkit>=2023.9.1
+biopython>=1.83
+numpy>=1.24
+matplotlib>=3.7
+pandas>=2.0
+requests>=2.31
+vina>=1.2.5
+meeko>=0.8.0
+gemmi>=0.6.0
+scipy>=1.10
+
+# System packages (not pip): mafft, iqtree2, openbabel
+# Optional GUI: PyMOL — scripts/visualize_structure.pml

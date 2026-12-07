@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mycobrowser</title>
+  <link rel="stylesheet" href="/assets/application.debug-e83c6b82c29e16f76622c8f4867f3b749878ed09be278695cda661a98614dad2.css" media="all" />
+  <link rel="stylesheet" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" referrerpolicy="no-referrer" />
+  <script src="/assets/application.debug-3544dcd4a09b05264ec99106fd54a11e4c52eb6265cb94f8ac16d87cbe623229.js"></script>
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="J1PozrMgibXlU7vKj2nazugZ_gxWUBXczq7PEnoEStK9DRLQZrMbzL7FwqarWhqPjW_rb-oLS4bChNkqH9mxOQ" />
+<link rel="icon" type="image/x-icon" href="/assets/favicon-3bec520ec02c159e3881f191a21c8fae384d6b34163196e349944bb947dcbab4.ico" />
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-24167610-30"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-24167610-30', { 'anonymize_ip': true });
+</script>
+
+</head>
+<body>
+
+<nav class="navbar navbar-default navbar-fixed-top navbar-inverse">
+<!--  <div class="container-fluid">-->
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <img width="50px" style="float:left;vertical-align:top;margin-left:10px" src="/assets/mycobrowser_logo-94b78275a32d7a98c5996c5597cdf88ab5a108263efca66d27ac742c77b3fbb3.png" />
+      <a class="navbar-brand" href="/">
+	Mycobrowser
+      </a>
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse  navbar-right" id="bs-example-navbar-collapse-1">
+      <!--      <ul class="nav navbar-nav">
+	<li class="nav-item active"><a href="/releases">Releases</a></li>
+
+        <li><a href="#">Link</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Action</a></li>
+            <li><a href="#">Another action</a></li>
+            <li><a href="#">Something else here</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="#">Separated link</a></li>
+            <li role="separator" class="divider"></li>
+            <li><a href="#">One more separated link</a></li>
+          </ul>
+        </li>
+      </ul>-->
+      <!--      <div class="navbar-form navbar-right">-->
+      <ul class="nav navbar-nav" style='margin-right:25px'>
+	<li class="nav-item dropdown">
+	  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Tools <span class="caret"></span></a>
+	  <ul class="dropdown-menu">
+	    <li><a class="dropdown-item" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp&PAGE_TYPE=BlastSearch&EQ_MENU=Mycobacterium (taxid:1763)&LINK_LOC=blasthome">NCBI BLAST</a></li>
+	  </ul>
+	  <!--
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+		Tools
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+		<li><a class="dropdown-item" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp&PAGE_TYPE=BlastSearch&EQ_MENU=Mycobacterium&LINK_LOC=blasthome">NCBI BLAST</a></li>
+              </ul>-->
+	</li>
+	<li class="nav-item"><a href="/studies">Studies</a></li>
+	<li class="nav-item"><a href="/mutants">Mutants</a></li>
+         <li class="nav-item"><a href="/releases">Releases</a></li>
+	 <li class="nav-item"><a href="/home/about">About</a></li>
+	 <li class="nav-item"><a href='mailto:webmaster.bbcf@epfl.ch,andrej.benjak@dbmr.unibe.ch?subject=Mycobrowser feedback'>Feedback</a></li>
+
+	 <li  class='nav-item'>
+	   <div class="navbar-form">
+	     <!-- <div class="form-group">-->
+	     <select name="organism_id" id="organism_id" class="form-control"><option value="">All species</option>
+<option value="6">M. abscessus ATCC_19977</option>
+<option value="2">M. bovis AF2122-97</option>
+<option value="7">M. haemophilum DSM_44634_ATCC_29548</option>
+<option value="3">M. leprae TN</option>
+<option value="8">M. lepromatosis Mx1-22A</option>
+<option value="5">M. marinum M</option>
+<option value="10">M. orygis 51145</option>
+<option value="4">M. smegmatis MC2-155</option>
+<option value="9">M. tuberculosis 18b</option>
+<option value="1">M. tuberculosis H37Rv</option>
+<option value="11">M. tuberculosis MTBC0</option></select>
+	     <input id='nav_free_text' type="text" class="form-control" placeholder="Gene name or function">
+	     <!--</div>-->
+	     <button type="button" id='nav_search_button' class="btn btn-primary">Search</button>
+	   </div>
+	 </li>
+
+<!--	 <li class="nav-item">
+           <a href="/users/sign_in">Login</a>
+	 </li>-->
+
+       </ul>
+       <!--      </div>-->
+       <!--     <ul class="nav navbar-nav navbar-right">
+		<li><a href="#">Link</a></li>
+		<li class="dropdown">
+		  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
+		  <ul class="dropdown-menu">
+		    <li><a href="#">Action</a></li>
+		    <li><a href="#">Another action</a></li>
+		    <li><a href="#">Something else here</a></li>
+		    <li role="separator" class="divider"></li>
+		    <li><a href="#">Separated link</a></li>
+		  </ul>
+		</li>
+       </ul>-->
+    </div><!-- /.navbar-collapse -->
+<!--  </div>--><!-- /.container-fluid -->
+</nav>
+<div id='main'>
+  <!--<div id='results'></div>-->
+  
+<!--<p id="notice"></p>-->
+
+<div class="page-header"  style='background-color:#8fbc8f;color=white'>
+<!--<h1 class="panel-title">-->
+Gene <span style='font-style:italic'>Rv2402 </span>
+in <span style='font-style:italic'>Mycobacterium tuberculosis H37Rv</span>
+<!--</h3>-->
+</div>
+
+<!--<div class="panel-body">-->
+
+<!--<div id="GenomeBrowser" style="height: 100%; width: 100%; padding: 0; border: 0;"></div>-->
+<div style='margin-left:15px;margin-right:15px'>
+ <iframe 
+src="https://mycobrowser.epfl.ch/jbrowse/index.html?data=data_mycobrowser%2FM.tuberculosis_H37Rv&loc=NC_000962.3:2697529..2701457&tracks=DNA%2Ctmp_gff&highlight=" 
+width="100%"
+height="300px"
+allowfullscreen="allowfullscreen"
+mozallowfullscreen="mozallowfullscreen" 
+msallowfullscreen="msallowfullscreen" 
+oallowfullscreen="oallowfullscreen" 
+webkitallowfullscreen="webkitallowfullscreen"
+></iframe> 
+<div style='float:right'><a href='https://mycobrowser.epfl.ch/jbrowse/index.html?data=data_mycobrowser%2FM.tuberculosis_H37Rv&loc=2697529..2701457&tracks=DNA%2Ctmp_gff&highlight='>Go to browser</a></div>
+</div>
+
+<div style='margin:15px;margin-top:25px'>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#e31a1c;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>information pathways</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#33a02c;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>cell wall and cell processes</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#1f78b4;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>stable RNAs</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#a6cee3;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>insertion seqs and phages</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#6a3d9a;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>PE/PPE</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#ff7f00;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>intermediary metabolism and respiration</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:gray;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>unknown</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#cab2d6;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>regulatory proteins</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#fb9a99;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>conserved hypotheticals</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'>
+    <div style='float:left;background-color:#b15928;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>lipid metabolism</span>
+  </div>
+  <div style='float:left;white-space:nowrap;margin-right:15px'><div style='float:left;border:3px solid black;background-color:white;width:15px;height:15px'>
+    </div>
+    <span style='margin-left:5px'>pseudogenes</span>
+  </div>
+</div>
+
+<div class='clear'></div>
+
+
+<div class="clearfix">
+  <div class="column menu">
+    
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Gene summary information</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>Gene name</td><td>Rv2402</td></tr>
+	  <tr><td>Gene length</td><td>1929 bp</td>
+	  <tr><td>Identifier</td><td>Rv2402</td></tr>
+	  <tr><td>Location</td><td>
+	      2698529 bp
+		  </td></tr>
+	</tbody>
+      </table>
+    </div>
+    
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Protein summary information</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>Molecular mass</td><td>72734.0 Da</td></tr>
+	  <tr><td>Isoelectric point</td><td>5.9643</td></tr>
+	  <tr><td>Protein length</td><td>642 amino acids</td></tr>
+	</tbody>
+      </table>
+    </div>
+    
+    
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Structural information</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>PFAM</td><td><a href="http://pfam.xfam.org/protein/P71741">P71741</a></td></tr>
+	</tbody>
+      </table>
+    </div>
+	      
+    
+
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Orthologs</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>M. bovis AF2122-97</td><td><a href="/genes/Mb2425">Mb2425</a></td></tr>
+	  <tr><td>M. marinum M</td><td><a href="/genes/MMAR_3721">MMAR_3721</a></td></tr>
+	  <tr><td>M. smegmatis MC2-155</td><td><a href="/genes/MSMEG_4535">MSMEG_4535</a></td></tr>
+	  <tr><td>M. leprae TN</td><td><a href="/genes/ML0612c">ML0612c</a></td></tr>
+	  <tr><td>M. tuberculosis 18b</td><td><a href="/genes/MT18B_3179">MT18B_3179</a></td></tr>
+	  <tr><td>M. tuberculosis MTBC0</td><td><a href="/genes/mtbc0_002558">mtbc0_002558</a></td></tr>
+	</tbody>
+      </table>
+    </div>
+
+
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Cross-references</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>UniProt</td><td><a href="http://www.uniprot.org/uniprot/P71741">P71741</a></td></tr>
+	  <tr><td>Gene Ontology</td><td><a href="http://www.ebi.ac.uk/QuickGO/GTerm?id=Polysaccharide metabolic process">Polysaccharide metabolic process</a>, <a href="http://www.ebi.ac.uk/QuickGO/GTerm?id=Glucan 1,4-alpha-glucosidase activity">Glucan 1,4-alpha-glucosidase activity</a></td></tr>
+	  <tr><td>SWISS-MODEL</td><td><a href="https://swissmodel.expasy.org/repository/uniprot/P71741">P71741</a></td></tr>
+	  <tr><td>TB database</td><td><a href="http://tbdb.bu.edu/cgi-bin/GeneDetails.html?id=Rv2402">Rv2402</a></td></tr>
+	</tbody>
+      </table>
+    </div>
+    
+    
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Interacting Drugs/Compounds</div>
+      <table class='general'>
+	<thead>
+	</thead>
+	<tbody>
+	  <tr><td>TDR Targets</td><td><a href="http://www.tbdreamdb.com/FLQ_Rv2402.html">Link</a></td>
+	</tbody>
+      </table>
+    </div>
+
+
+    <div class='panel panel-default'>
+      <div class='panel-heading'>Precomputed results</div>
+      <table class='general'>
+        <thead>
+        </thead>
+        <tbody>
+          <tr><td>BLAST</td><td><a href="/data/blast_results/1/Rv2402.fasta.out">Report</a></td>
+        </tbody>
+      </table>
+    </div>
+
+</div>  
+  <div class="column content">
+    
+    <div class='panel panel-default'>
+      <div class='panel-heading'>General annotation</div>
+      <div class='panel-body'>
+	<table class='general'>
+	  <thead>
+	  </thead>
+	  <tbody>
+	    
+	    <tr><td>Type</td><td>CDS</td></tr>
+	    <tr><td>Function</td><td>Function unknown</td></tr>
+	    <tr><td>Product</td><td>Conserved protein</td></tr>
+	    <tr><td>Comments</td><td>Rv2402, (MTCY253.18c), len: 642 aa. Conserved protein, highly similar to others e.g. 9X8C4|SCE36.11c conserved hypothetical protein (fragment) from Streptomyces coelicolor (612 aa), FASTA scores: opt: 1283, E(): 6.5e-75, (41.9% identity in 623 aa overlap); Q9RJ38|SCI8.15 hypothetical 66.3 KDA protein from Streptomyces coelicolor (595 aa), FASTA scores: opt: 1152, E(): 1.7e-66, (39.9% identity in 622 aa overlap), Q9S223|CI51.17 hypothetical 68.4 KDA protein from Streptomyces coelicolor (612 aa), FASTA scores: opt: 1146, E(): 4.2e-66, (40.6% identity in 623 aa overlap); YAY3_SCHPO|Q10211|c4h3.03c hypothetical 74.5 kDa protein from Schizosaccharomyces pombe (Fission yeast) (649 aa) FASTA scores: opt: 999, E(): 1.3e-56, (35.0% identity in 642 aa overlap); etc. Contains possible helix-turn-helix motif, at aa 224-245 (+4.68 SD).</td></tr>
+	    <tr><td>Functional category</td><td>Conserved hypotheticals</td></tr>
+
+	       <tr><td>Proteomics</td><td>Identified in the membrane fraction of M. tuberculosis H37Rv using 1D-SDS-PAGE and uLC-MS/MS (See Gu et al., 2003). Identified in the cell membrane fraction of M. tuberculosis H37Rv using 2DLC/MS (See Mawuenyega et al., 2005). Identified by mass spectrometry in Triton X-114 extracts of M. tuberculosis H37Rv (See Malen et al., 2010). Identified by mass spectrometry in the membrane protein fraction and whole cell lysates of M. tuberculosis H37Rv but not the culture filtrate (See de Souza et al., 2011).</td></tr>
+	    <tr><td>Mutant</td><td>Non-essential gene for in vitro growth of H37Rv in a MtbYM rich medium, by Himar1 transposon mutagenesis (see Minato et al. 2019). Non-essential gene for in vitro growth of H37Rv, by analysis of saturated Himar1 transposon libraries (see DeJesus et al. 2017). Non essential gene by Himar1 transposon mutagenesis in H37Rv strain (see Sassetti et al., 2003). Non-essential gene for in vitro growth of H37Rv, by Himar1 transposon mutagenesis (See Griffin et al., 2011).<br/>		
+		<a href="http://webhost.nts.jhu.edu/target/search.aspx?query=Rv2402">Check for mutants available at TARGET website</a>
+	    </td></tr>
+	  </tbody>
+	</table>
+      </div>
+    </div>
+    
+  <div class='panel panel-default'>
+    <div class='panel-heading'>Coordinates</div>
+    <div class='panel-body'>
+      <table id='genomic_objects' class='general'>
+	<thead>
+	  <tr><th>Type</th><th>Start</th><th>End</th><th>Orientation</th></tr>
+	</thead>
+	<tbody>
+	     <tr><td>CDS</td><td>2698529</td><td>2700457</td><td>+</td></tr>
+	</tbody>
+      </table>
+    </div>
+  </div>
+
+   <div class='panel panel-default'>
+     <div class='panel-heading'>
+       Genomic sequence</div>    
+     <div class='panel-body'>
+       <div>
+         Feature type <select name="gs_feature_type" id="gs_feature_type"><option selected="selected" value="CDS">CDS</option></select>
+	 Upstream flanking region (bp) <input type="text" name="gs_upstream_region" id="gs_upstream_region" value="0" size="6" />
+	 Downstream flanking region (bp) <input type="text" name="gs_downstream_region" id="gs_downstream_region" value="0" size="6" />
+	 
+         <span id='update_seq_btn' class='btn btn-primary btn-xs'>Update</span>
+       </div>
+       <pre id='genomic_sequence'>
+       </pre>
+     </div>
+  </div>
+
+  <div class='panel panel-default'>
+    <div class='panel-heading'>Protein sequence</div>
+    <div class='panel-body'>
+      <pre>&gt;Mycobacterium tuberculosis H37Rv|Rv2402|Rv2402
+MALSSSSPLRNPFPPIADYAFLSDWETTCLISPAGSVEWLCVPRPDSPSVFGAILDRSAGHFRLGPYGVSVPSARRYLPGSLIMETTWQTHTGWLIVRDALVMGKWHDIERRSRTHRRTPMDWDAEHILLRTVRCVSGTVELMMSCEPAFDYHRLGATWEYSAEAYGEAIARANTEPDAHPTLRLTTNLRIGLEGREARARTRMKEGDDVFVALSWTKHPPPQTYDEAADKMWQTTECWRQWINIGNFPDHPWRAYLQRSALTLKGLTYSPTGALLAASTTSLPETPRGERNWDYRYAWIRDSTFALWGLYTLGLDREADDFFAFIADVSGANNNERHPLQVMYGVGGERSLVEAELHHLSGYDHARPVRIGNGAYNQRQHDIWGSILDSFYLHAKSREQVPENLWPVLKRQVEEAIKHWREPDRGIWEVRGEPQHFTSSKVMCWVALDRGAKLAERQGEKSYAQQWRAIADEIKADILEHGVDSRGVFTQRYGDEALDASLLLVVLTRFLPPDDPRVRNTVLAIADELTEDGLVLRYRVHETDDGLSGEEGTFTICSFWLVSALVEIGEVGRAKRLCERLLSFASPLLLYAEEIEPRSGRHLGNFPQAFTHLALINAVVHVIRAEEEADSSGMFQPANAPM
+      </pre>
+    </div>
+  </div>
+
+  
+  <div class='panel panel-default'>
+    <div class='panel-heading'>Bibliography</div>
+    <div class='panel-body'>
+      <ul style='list-style-type:none'>
+	  <li>
+	    Deb DK et al. [2002]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=12464489&amp;dopt=Abstract">Selective identification of new therapeutic targets of Mycobacterium tuberculosis by IVIAT approach.</a>
+	    <span class="label label-info">Biochemistry</span> <span class="label label-info">Regulation</span> <span class="label label-info">Immunology</span>
+	  </li>
+	  <li>
+	    Sassetti CM et al. [2003]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=12657046&amp;dopt=Abstract">Genes required for mycobacterial growth defined by high density mutagenesis.</a>
+	    <span class="label label-info">Mutant</span>
+	  </li>
+	  <li>
+	    Gu S et al. [2003]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=14532352&amp;dopt=Abstract">Comprehensive proteomic profiling of the membrane constituents of a Mycobacterium tuberculosis strain.</a>
+	    <span class="label label-info">Proteomics</span>
+	  </li>
+	  <li>
+	    Mawuenyega KG et al. [2005]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=15525680&amp;dopt=Abstract">Mycobacterium tuberculosis functional network analysis by global subcellular protein profiling.</a>
+	    <span class="label label-info">Proteomics</span>
+	  </li>
+	  <li>
+	    Carroll JD et al. [2007]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=17319935&amp;dopt=Abstract">A novel trehalase from Mycobacterium smegmatis - purification, properties, requirements.</a>
+	    <span class="label label-info">Function</span>
+	  </li>
+	  <li>
+	    Målen H et al. [2010]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=20429878&amp;dopt=Abstract">Definition of novel cell envelope associated proteins in Triton X-114 extracts of Mycobacterium tuberculosis H37Rv.</a>
+	    <span class="label label-info">Proteomics</span>
+	  </li>
+	  <li>
+	    de Souza GA et al. [2011]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=21920479&amp;dopt=Abstract">Bacterial proteins with cleaved or uncleaved signal peptides of the general secretory pathway.</a>
+	    <span class="label label-info">Proteomics</span>
+	  </li>
+	  <li>
+	    Griffin JE et al. [2011]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=21980284&amp;dopt=Abstract">High-resolution phenotypic profiling defines genes essential for mycobacterial growth and cholesterol catabolism.</a>
+	    <span class="label label-info">Mutant</span>
+	  </li>
+	  <li>
+	    DeJesus MA et al. [2017]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=28096490&amp;dopt=Abstract">Comprehensive Essentiality Analysis of the Mycobacterium tuberculosis Genome via Saturating Transposon Mutagenesis.</a>
+	    <span class="label label-info">Mutant</span>
+	  </li>
+	  <li>
+	    Minato Y et al. [2019]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=31239393&amp;dopt=Abstract">Genomewide Assessment of Mycobacterium tuberculosis Conditionally Essential Metabolic Pathways.</a>
+	    <span class="label label-info">Mutant</span>
+	  </li>
+	  <li>
+	    Vande Voorde R et al. [2026]. 
+	    <a href="http://www.ncbi.nlm.nih.gov/entrez/query.fcgi?db=PubMed&amp;cmd=Retrieve&amp;list_uids=42650667&amp;dopt=Abstract">A Trehalose-Based Phenotypic Screen Identifies Candidate Inhibitors of Mycobacterium tuberculosis Recycling Pathway.</a>
+	    <span class="label label-info">Mutant</span> <span class="label label-info">Biochemistry</span>
+	  </li>
+      </ul>
+    </div>
+  </div>
+ </div>
+</div>
+
+<script>
+//<![CDATA[
+
+
+function upd_seq(){
+refresh('genomic_sequence', '/genes/Rv2402/get_sequence?up=' + $('#gs_upstream_region').val() + "&down=" +  $('#gs_downstream_region').val() + "&feature_type=" + $('#gs_feature_type').val());
+}
+
+$("#update_seq_btn").click(function(){
+upd_seq()
+});
+
+upd_seq()
+
+//]]>
+</script>
+<!-- |
+<a href="/genes">Back</a>
+-->
+
+
+
+</div>
+
+<div id="main_footer" class='row' style='margin:0'>
+  <div class='col-sm-4' style='margin-top:10px'>
+    <a href="http://epfl.ch"><img height="35px" src="/assets/epfl-logo-83e2ec887a0b8969157e22d53bd80f1201607e19acca73506c2aee45bbff0022.svg" /></a>
+  </div>
+  <div class='col-sm-4' style='text-align:center;padding:10px'>
+    &copy;2018-2026 EPFL, 1015 Lausanne<br>
+    <a href="mailto:webmaster.bbcf@epfl.ch,andrej.benjak@dbmr.unibe.ch?subject=Mycobrowser feedback">Contact</a> |
+       <a href="https://mediacom.epfl.ch/disclaimer">Disclaimer</a>
+  </div>
+  <div class='col-sm-4'  style='text-align:right;padding:10px'>
+    <a href="/users/sign_in">Sign in</a> | <a href="/users/sign_up">Sign up</a>
+  </div>
+</div>
+
+
+<script>
+//<![CDATA[
+
+
+$('#nav_search_button').click(function(){
+var data = {
+  free_text: $('#nav_free_text').val(),
+  organism_id: $('#organism_id').val()
+};
+refresh_post('main', '/home/search', data, 'post', false, false)
+});
+
+
+$("#nav_free_text").keypress(function(e){
+ if(e.which == 13) {
+   $('#nav_search_button').click();
+    }
+});
+
+
+//]]>
+</script>
+</body>
+</html>

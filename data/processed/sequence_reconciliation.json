@@ -1,0 +1,16 @@
+{
+  "uniprot_accession": "P71741",
+  "uniprot_length": 680,
+  "mycobrowser_gene": "Rv2402",
+  "mycobrowser_length": 642,
+  "mycobrowser_is_substring": true,
+  "offset_1based": 39,
+  "uniprot_only_nterm": "MVLHAQPPDQSTETAREAKALAGATDGATATSADLHAP",
+  "uniprot_only_nterm_len": 38,
+  "c_termini_identical": true,
+  "recommendation": "Use UniProt/AlphaFold P71741 (680 aa) as the structure reference; MycoBrowser CDS (642 aa) matches residues 39\u2013680. Report both lengths; map MycoBrowser residue numbers as UniProt = MycoBrowser + 38.",
+  "residue_numbering_map": {
+    "mycobrowser_to_uniprot": "uniprot = mycobrowser + 38",
+    "example_mycobrowser_1": "UniProt 39 (M of MALSSS...)"
+  }
+}
