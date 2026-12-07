@@ -1,0 +1,70 @@
+{
+  "name": "glge-vs-benchmark",
+  "version": "v1",
+  "title": "Open GlgE virtual-screening methods/data benchmark",
+  "description": "Curated weak published GlgE actives + property-matched decoys, prepared Sco/Mtb receptors, AutoDock Vina (+ Vinardo) enrichment baselines with pose recovery. Methods/data contribution — not a hit list.",
+  "license_recommendation": "CC-BY-4.0 for data tables/figures; code under repository license",
+  "no_md": true,
+  "public_data_only": true,
+  "framing": "negative enrichment + usable pose recovery",
+  "sets": {
+    "v0": {
+      "n_actives": 4,
+      "n_decoys": 60,
+      "actives": "processed/ligands/actives_v0.{tsv,json,sdf}",
+      "decoys": "processed/decoys/decoys_v0.{tsv,json,sdf}",
+      "note": "Frozen scaffold set from PR #2"
+    },
+    "v1": {
+      "n_actives": 8,
+      "n_decoys": 100,
+      "actives": "processed/ligands/actives_v1.{tsv,json,sdf}",
+      "decoys": "processed/decoys/decoys_v1.{tsv,json,sdf}",
+      "active_ids": [
+        "MCP",
+        "DDGIM",
+        "DDGIM_P1",
+        "DDGIM_P2",
+        "M1P",
+        "MALTOSE",
+        "GPM",
+        "DIM"
+      ],
+      "active_additions_vs_v0": [
+        "DDGIM_P1 (Veleti 2017 Ki≈45 µM Sco)",
+        "DDGIM_P2 (Veleti 2017 Ki≈95 µM Sco)",
+        "M1P (natural substrate Km≈250 µM)",
+        "DIM (CCD DQQ / DDGIM core fragment)"
+      ]
+    }
+  },
+  "receptors": {
+    "4U31": "Sco GlgEI-V279S primary VS receptor (MCP complex)",
+    "4U2Y": "Sco GlgEI-V279S pose recovery (DDGIM/RZM)",
+    "4U33": "Mtb GlgE maltose cross-check",
+    "4U3C": "Mtb GlgE maltohexaose cross-check",
+    "files": "processed/receptors/"
+  },
+  "results_primary": {
+    "scores_vina": "results/docking_4u31_v1_vina/scores_v1_vina.tsv",
+    "metrics_vina": "results/docking_4u31_v1_vina/metrics_v1_vina.json",
+    "scores_vinardo": "results/docking_4u31_v1_vinardo/scores_v1_vinardo.tsv",
+    "metrics_vinardo": "results/docking_4u31_v1_vinardo/metrics_v1_vinardo.json",
+    "summary": "results/enrichment_summary_v1.json",
+    "mtb_crosscheck": "results/mtb_crosscheck_actives_v1.json"
+  },
+  "decoy_caveat": "Custom property-matched non-glycoside decoys — NOT DUD-E. Expanded property windows required because actives are polar carbohydrates.",
+  "references": [
+    "PMC4526890",
+    "PMC4023634",
+    "PMC4201354",
+    "PMC6169318"
+  ],
+  "zenodo_upload_checklist": [
+    "Upload actives_v1.{tsv,sdf,json} and decoys_v1.{tsv,sdf,json}",
+    "Upload receptor_boxes.json + protein-only PDBs (or cite PDB IDs + prep script)",
+    "Upload scores/metrics JSON+TSV and ROC/hist figures",
+    "Cite this repository commit SHA and methods note",
+    "Do not claim novel inhibitors; frame as methods/data benchmark"
+  ]
+}

@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Full Option C enrichment: dock v0 set to 4U31, metrics, pose recovery, Mtb cross-check."""
+"""GlgE enrichment: dock actives+decoys to 4U31, metrics, pose recovery, Mtb cross-check.
+
+Supports:
+  --set v0|v1
+  --sf vina|vinardo   (alternate scorer baseline; GNINA not required)
+  --exhaustiveness N
+"""
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -111,16 +117,13 @@ def crystal_ligand_coords(pdb_id: str, resnames: list[str], chain: str | None) -
 
 
 def rmsd_hungarian(a: np.ndarray, b: np.ndarray) -> float:
-    """Symmetric RMSD after optimal pairing (unequal counts trimmed to min)."""
     from scipy.optimize import linear_sum_assignment
 
     if len(a) == 0 or len(b) == 0:
         return float("nan")
-    # distance matrix
     d = np.linalg.norm(a[:, None, :] - b[None, :, :], axis=2)
     r, c = linear_sum_assignment(d)
     paired_a, paired_b = a[r], b[c]
-    # Kabsch on paired sets
     a0 = paired_a - paired_a.mean(0)
     b0 = paired_b - paired_b.mean(0)
     H = a0.T @ b0
@@ -133,8 +136,8 @@ def rmsd_hungarian(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.sqrt(((a0 - b_fit) ** 2).sum(axis=1).mean()))
 
 
-def dock_one(rec_pdbqt, lig_pdbqt, center, box, out_poses, exhaustiveness=8) -> float:
-    v = Vina(sf_name="vina", cpu=2, seed=7, verbosity=0)
+def dock_one(rec_pdbqt, lig_pdbqt, center, box, out_poses, exhaustiveness=8, sf_name="vina") -> float:
+    v = Vina(sf_name=sf_name, cpu=2, seed=7, verbosity=0)
     v.set_receptor(str(rec_pdbqt))
     v.set_ligand_from_file(str(lig_pdbqt))
     v.compute_vina_maps(center=list(center), box_size=list(box))
@@ -143,7 +146,7 @@ def dock_one(rec_pdbqt, lig_pdbqt, center, box, out_poses, exhaustiveness=8) -> 
     return float(v.energies(n_poses=1)[0][0])
 
 
-def dock_library(receptor_key: str, jobs: list[dict], out_dir: Path, exhaustiveness: int) -> list[dict]:
+def dock_library(receptor_key, jobs, out_dir, exhaustiveness, sf_name) -> list[dict]:
     boxes = json.loads((REC / "receptor_boxes.json").read_text())
     rec = boxes["receptors"][receptor_key]
     protein = ROOT / rec["protein_pdb"]
@@ -151,22 +154,28 @@ def dock_library(receptor_key: str, jobs: list[dict], out_dir: Path, exhaustiven
     rec_pdbqt = out_dir / f"{receptor_key}_receptor.pdbqt"
     ensure_rec_pdbqt(protein, rec_pdbqt)
     rows = []
+    score_key = f"{sf_name}_kcal_mol"
     for job in jobs:
         lig_pdbqt = out_dir / f"{job['id']}.pdbqt"
-        if "sdf" in job:
-            sdf_to_pdbqt(job["sdf"], lig_pdbqt)
-        else:
-            sdf_to_pdbqt(job["mol"], lig_pdbqt)
+        if not lig_pdbqt.exists() or lig_pdbqt.stat().st_size < 50:
+            if "sdf" in job:
+                sdf_to_pdbqt(job["sdf"], lig_pdbqt)
+            else:
+                sdf_to_pdbqt(job["mol"], lig_pdbqt)
         poses = out_dir / f"{job['id']}_poses.pdbqt"
-        print(f"[{receptor_key}] docking {job['id']} ...", flush=True)
-        aff = dock_one(rec_pdbqt, lig_pdbqt, rec["center_xyz"], rec["box_size"], poses, exhaustiveness)
+        print(f"[{receptor_key}/{sf_name}] docking {job['id']} ...", flush=True)
+        aff = dock_one(
+            rec_pdbqt, lig_pdbqt, rec["center_xyz"], rec["box_size"], poses, exhaustiveness, sf_name
+        )
         rows.append(
             {
                 "id": job["id"],
                 "label": job["label"],
                 "activity_class": job.get("class", ""),
-                "vina_kcal_mol": round(aff, 3),
+                score_key: round(aff, 3),
+                "vina_kcal_mol": round(aff, 3),  # keep generic column for metrics helpers
                 "score": round(-aff, 3),
+                "sf_name": sf_name,
                 "poses_file": str(poses.relative_to(ROOT)),
             }
         )
@@ -188,11 +197,28 @@ def roc_curve(labels, scores):
     return fpr, tpr
 
 
+def active_ranks(rows):
+    ordered = sorted(rows, key=lambda r: float(r["vina_kcal_mol"]))
+    out = {}
+    for i, r in enumerate(ordered, 1):
+        if int(r["label"]) == 1:
+            out[r["id"]] = {"rank": i, "kcal_mol": r["vina_kcal_mol"]}
+    return out
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", dest="tag", default="v1", choices=["v0", "v1"])
+    ap.add_argument("--sf", default="vina", choices=["vina", "vinardo"])
+    ap.add_argument("--exhaustiveness", type=int, default=8)
+    ap.add_argument("--skip-mtb", action="store_true")
+    ap.add_argument("--skip-pose", action="store_true")
+    args = ap.parse_args()
+
     FIG.mkdir(parents=True, exist_ok=True)
-    actives = json.loads((LIG / "actives_v0.json").read_text())
-    decoy_meta = json.loads((DEC / "decoys_v0.json").read_text())["decoys"]
-    suppl = list(Chem.SDMolSupplier(str(DEC / "decoys_v0.sdf"), removeHs=False))
+    actives = json.loads((LIG / f"actives_{args.tag}.json").read_text())
+    decoy_meta = json.loads((DEC / f"decoys_{args.tag}.json").read_text())["decoys"]
+    suppl = list(Chem.SDMolSupplier(str(DEC / f"decoys_{args.tag}.sdf"), removeHs=False))
 
     jobs_full = []
     for a in actives:
@@ -209,66 +235,66 @@ def main() -> int:
             }
         )
 
-    # --- 4U31 full enrichment ---
-    out_4u31 = OUT / "docking_4u31"
-    rows = dock_library("4U31", jobs_full, out_4u31, exhaustiveness=8)
-    scores_path = out_4u31 / "scores_v0.tsv"
+    run_tag = f"{args.tag}_{args.sf}"
+    out_4u31 = OUT / f"docking_4u31_{run_tag}"
+    rows = dock_library("4U31", jobs_full, out_4u31, args.exhaustiveness, args.sf)
+    scores_path = out_4u31 / f"scores_{run_tag}.tsv"
     with scores_path.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()
         w.writerows(rows)
+
     metrics = metrics_from_rows(rows, "score")
     metrics["receptor"] = "4U31"
     metrics["n_library"] = len(rows)
+    metrics["set"] = args.tag
+    metrics["scoring_function"] = args.sf
+    metrics["exhaustiveness"] = args.exhaustiveness
+    metrics["active_ranks"] = active_ranks(rows)
     metrics["caveats"] = [
-        "n_actives=4 is tiny — EF/AUC are unstable and illustrative only.",
+        f"n_actives={metrics['n_actives']} is small — EF/AUC are unstable and illustrative only.",
         "Published GlgE inhibitors are weak (~µM).",
         "Custom property-matched decoys (not DUD-E).",
-        "Vina is limited for polar carbohydrates.",
-        "No MD.",
+        "Vina/Vinardo are limited for polar carbohydrates.",
+        "No MD. GNINA not used in this release (not installed in environment).",
     ]
 
-    # Pose recovery MCP vs 4U31 crystal; DDGIM vs 4U2Y crystal (same Sco scaffold / related pocket)
     pose_rec = {}
-    try:
-        xtal_mcp = crystal_ligand_coords("4U31", ["GPM", "GLC"], "C")
-        dock_mcp = parse_pdbqt_pose(out_4u31 / "MCP_poses.pdbqt", 1)
-        pose_rec["MCP_vs_4U31_chainC"] = {
-            "rmsd_A": round(rmsd_hungarian(xtal_mcp, dock_mcp), 3),
-            "n_xtal_heavy": int(len(xtal_mcp)),
-            "n_dock_heavy": int(len(dock_mcp)),
-            "note": "Hungarian+Kabsch heavy-atom RMSD; MCP SMILES vs split GPM+GLC crystal",
-        }
-    except Exception as exc:
-        pose_rec["MCP_vs_4U31_chainC"] = {"error": str(exc)}
-    try:
-        xtal_rzm = crystal_ligand_coords("4U2Y", ["RZM"], None)
-        # Also dock DDGIM into 4U2Y for fair pose recovery
-        jobs_dd = [j for j in jobs_full if j["id"] == "DDGIM"]
-        out_4u2y = OUT / "docking_4u2y_pose"
-        dd_rows = dock_library("4U2Y", jobs_dd, out_4u2y, exhaustiveness=8)
-        dock_dd = parse_pdbqt_pose(out_4u2y / "DDGIM_poses.pdbqt", 1)
-        # Prefer matching chain: use coords near docked centroid
-        c = dock_dd.mean(0)
-        d = np.linalg.norm(xtal_rzm - c, axis=1)
-        # if multiple copies, keep closest cluster
-        if len(xtal_rzm) > 40:
-            seed = xtal_rzm[np.argmin(np.linalg.norm(xtal_rzm - c, axis=1))]
-            xtal_rzm = xtal_rzm[np.linalg.norm(xtal_rzm - seed, axis=1) <= 10]
-        pose_rec["DDGIM_vs_4U2Y"] = {
-            "rmsd_A": round(rmsd_hungarian(xtal_rzm, dock_dd), 3),
-            "n_xtal_heavy": int(len(xtal_rzm)),
-            "n_dock_heavy": int(len(dock_dd)),
-            "vina_kcal_mol": dd_rows[0]["vina_kcal_mol"],
-            "note": "CCD RZM SMILES redocked to 4U2Y",
-        }
-    except Exception as exc:
-        pose_rec["DDGIM_vs_4U2Y"] = {"error": str(exc)}
-
+    if not args.skip_pose and args.sf == "vina":
+        try:
+            xtal_mcp = crystal_ligand_coords("4U31", ["GPM", "GLC"], "C")
+            dock_mcp = parse_pdbqt_pose(out_4u31 / "MCP_poses.pdbqt", 1)
+            pose_rec["MCP_vs_4U31_chainC"] = {
+                "rmsd_A": round(rmsd_hungarian(xtal_mcp, dock_mcp), 3),
+                "n_xtal_heavy": int(len(xtal_mcp)),
+                "n_dock_heavy": int(len(dock_mcp)),
+                "note": "Hungarian+Kabsch heavy-atom RMSD; MCP SMILES vs split GPM+GLC crystal",
+            }
+        except Exception as exc:
+            pose_rec["MCP_vs_4U31_chainC"] = {"error": str(exc)}
+        try:
+            xtal_rzm = crystal_ligand_coords("4U2Y", ["RZM"], None)
+            jobs_dd = [j for j in jobs_full if j["id"] == "DDGIM"]
+            out_4u2y = OUT / f"docking_4u2y_pose_{run_tag}"
+            dd_rows = dock_library("4U2Y", jobs_dd, out_4u2y, args.exhaustiveness, args.sf)
+            dock_dd = parse_pdbqt_pose(out_4u2y / "DDGIM_poses.pdbqt", 1)
+            c = dock_dd.mean(0)
+            if len(xtal_rzm) > 40:
+                seed = xtal_rzm[np.argmin(np.linalg.norm(xtal_rzm - c, axis=1))]
+                xtal_rzm = xtal_rzm[np.linalg.norm(xtal_rzm - seed, axis=1) <= 10]
+            pose_rec["DDGIM_vs_4U2Y"] = {
+                "rmsd_A": round(rmsd_hungarian(xtal_rzm, dock_dd), 3),
+                "n_xtal_heavy": int(len(xtal_rzm)),
+                "n_dock_heavy": int(len(dock_dd)),
+                "vina_kcal_mol": dd_rows[0]["vina_kcal_mol"],
+                "note": "CCD RZM SMILES redocked to 4U2Y",
+            }
+        except Exception as exc:
+            pose_rec["DDGIM_vs_4U2Y"] = {"error": str(exc)}
     metrics["pose_recovery"] = pose_rec
-    (out_4u31 / "metrics_v0.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    (out_4u31 / f"metrics_{run_tag}.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
-    # Figures: ROC + score distributions
+    # Figures
     labels = [r["label"] for r in rows]
     scores = [r["score"] for r in rows]
     fpr, tpr = roc_curve(labels, scores)
@@ -277,43 +303,44 @@ def main() -> int:
     ax.plot([0, 1], [0, 1], ls="--", color="#999")
     ax.set_xlabel("FPR")
     ax.set_ylabel("TPR")
-    ax.set_title("4U31 GlgE v0 enrichment (n_act=4, n_dec=60)")
+    ax.set_title(f"4U31 GlgE {args.tag}/{args.sf} (n_act={metrics['n_actives']}, n_dec={metrics['n_decoys']})")
     ax.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(FIG / "glge_4u31_roc.png", dpi=160)
+    roc_path = FIG / f"glge_4u31_roc_{run_tag}.png"
+    fig.savefig(roc_path, dpi=160)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(6.2, 3.6))
+    fig, ax = plt.subplots(figsize=(6.8, 3.8))
     act_s = [r["vina_kcal_mol"] for r in rows if r["label"] == 1]
     dec_s = [r["vina_kcal_mol"] for r in rows if r["label"] == 0]
-    ax.hist(dec_s, bins=12, color="#9ecae1", alpha=0.85, label="decoys")
-    ax.hist(act_s, bins=8, color="#d94801", alpha=0.85, label="actives")
+    ax.hist(dec_s, bins=14, color="#9ecae1", alpha=0.85, label="decoys")
+    ax.hist(act_s, bins=10, color="#d94801", alpha=0.85, label="actives")
     for r in rows:
         if r["label"] == 1:
-            ax.axvline(r["vina_kcal_mol"], color="#d94801", lw=1, alpha=0.5)
-            ax.text(r["vina_kcal_mol"], ax.get_ylim()[1] * 0.9, r["id"], rotation=90, fontsize=7, va="top")
-    ax.set_xlabel("Vina affinity (kcal/mol)")
+            ax.axvline(r["vina_kcal_mol"], color="#d94801", lw=1, alpha=0.45)
+            ax.text(r["vina_kcal_mol"], ax.get_ylim()[1] * 0.92, r["id"], rotation=90, fontsize=6, va="top")
+    ax.set_xlabel(f"{args.sf} affinity (kcal/mol)")
     ax.set_ylabel("count")
-    ax.set_title("4U31 score distributions")
+    ax.set_title(f"4U31 score distributions ({args.tag}/{args.sf})")
     ax.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(FIG / "glge_4u31_score_hist.png", dpi=160)
+    hist_path = FIG / f"glge_4u31_score_hist_{run_tag}.png"
+    fig.savefig(hist_path, dpi=160)
     plt.close(fig)
 
-    # --- Mtb cross-check actives only ---
-    jobs_act = [j for j in jobs_full if j["label"] == 1]
     cross = {}
-    for pid in ("4U33", "4U3C"):
-        out = OUT / f"docking_{pid.lower()}_actives"
-        crow = dock_library(pid, jobs_act, out, exhaustiveness=8)
-        with (out / "scores_actives.tsv").open("w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(crow[0].keys()), delimiter="\t")
-            w.writeheader()
-            w.writerows(crow)
-        cross[pid] = crow
-    (OUT / "mtb_crosscheck_actives.json").write_text(json.dumps(cross, indent=2) + "\n")
+    if not args.skip_mtb and args.sf == "vina":
+        jobs_act = [j for j in jobs_full if j["label"] == 1]
+        for pid in ("4U33", "4U3C"):
+            out = OUT / f"docking_{pid.lower()}_actives_{args.tag}"
+            crow = dock_library(pid, jobs_act, out, args.exhaustiveness, args.sf)
+            with (out / "scores_actives.tsv").open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(crow[0].keys()), delimiter="\t")
+                w.writeheader()
+                w.writerows(crow)
+            cross[pid] = crow
+        (OUT / f"mtb_crosscheck_actives_{args.tag}.json").write_text(json.dumps(cross, indent=2) + "\n")
 
-    # Combined summary
     summary = {
         "enrichment_4u31": metrics,
         "mtb_crosscheck": {
@@ -321,12 +348,15 @@ def main() -> int:
         },
         "paths": {
             "scores": str(scores_path.relative_to(ROOT)),
-            "metrics": "results/docking_4u31/metrics_v0.json",
-            "roc": "figures/glge_4u31_roc.png",
-            "hist": "figures/glge_4u31_score_hist.png",
+            "metrics": str((out_4u31 / f"metrics_{run_tag}.json").relative_to(ROOT)),
+            "roc": str(roc_path.relative_to(ROOT)),
+            "hist": str(hist_path.relative_to(ROOT)),
         },
     }
-    (OUT / "enrichment_summary_v0.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (OUT / f"enrichment_summary_{run_tag}.json").write_text(json.dumps(summary, indent=2) + "\n")
+    # Convenience alias for primary v1/vina run
+    if args.tag == "v1" and args.sf == "vina":
+        (OUT / "enrichment_summary_v1.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     return 0
 

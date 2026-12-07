@@ -1,0 +1,9 @@
+id	label	activity_class	vina_kcal_mol	score	sf_name	poses_file
+MCP	1	published_inhibitor_uM	-7.629	7.629	vina	results/docking_4u33_actives_v1/MCP_poses.pdbqt
+DDGIM	1	published_inhibitor_uM	-7.535	7.535	vina	results/docking_4u33_actives_v1/DDGIM_poses.pdbqt
+DDGIM_P1	1	published_inhibitor_uM	-7.341	7.341	vina	results/docking_4u33_actives_v1/DDGIM_P1_poses.pdbqt
+DDGIM_P2	1	published_inhibitor_uM	-6.326	6.326	vina	results/docking_4u33_actives_v1/DDGIM_P2_poses.pdbqt
+M1P	1	natural_substrate	-7.636	7.636	vina	results/docking_4u33_actives_v1/M1P_poses.pdbqt
+MALTOSE	1	crystallographic_binder	-7.633	7.633	vina	results/docking_4u33_actives_v1/MALTOSE_poses.pdbqt
+GPM	1	active_fragment	-7.058	7.058	vina	results/docking_4u33_actives_v1/GPM_poses.pdbqt
+DIM	1	active_fragment	-5.465	5.465	vina	results/docking_4u33_actives_v1/DIM_poses.pdbqt

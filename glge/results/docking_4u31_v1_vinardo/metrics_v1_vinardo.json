@@ -1,0 +1,57 @@
+{
+  "n": 108,
+  "n_actives": 8,
+  "n_decoys": 100,
+  "EF_1pct": 0.0,
+  "EF_5pct": 0.0,
+  "EF_10pct": 0.0,
+  "ROC_AUC": 0.18875,
+  "BEDROC_alpha20_approx": 4.470829422798878e-06,
+  "receptor": "4U31",
+  "n_library": 108,
+  "set": "v1",
+  "scoring_function": "vinardo",
+  "exhaustiveness": 8,
+  "active_ranks": {
+    "M1P": {
+      "rank": 48,
+      "kcal_mol": -6.126
+    },
+    "DDGIM": {
+      "rank": 55,
+      "kcal_mol": -5.986
+    },
+    "GPM": {
+      "rank": 87,
+      "kcal_mol": -5.424
+    },
+    "MALTOSE": {
+      "rank": 94,
+      "kcal_mol": -5.199
+    },
+    "MCP": {
+      "rank": 96,
+      "kcal_mol": -4.884
+    },
+    "DIM": {
+      "rank": 98,
+      "kcal_mol": -4.593
+    },
+    "DDGIM_P1": {
+      "rank": 102,
+      "kcal_mol": -4.363
+    },
+    "DDGIM_P2": {
+      "rank": 105,
+      "kcal_mol": -4.149
+    }
+  },
+  "caveats": [
+    "n_actives=8 is small \u2014 EF/AUC are unstable and illustrative only.",
+    "Published GlgE inhibitors are weak (~\u00b5M).",
+    "Custom property-matched decoys (not DUD-E).",
+    "Vina/Vinardo are limited for polar carbohydrates.",
+    "No MD. GNINA not used in this release (not installed in environment)."
+  ],
+  "pose_recovery": {}
+}

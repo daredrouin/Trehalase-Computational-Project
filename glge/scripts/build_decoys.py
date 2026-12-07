@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Build property-matched decoys for GlgE actives (v0 scaffold).
+"""Build property-matched decoys for GlgE actives (v1 release set).
 
 Strategy:
 - Load active physicochemical windows (MW, logP, TPSA, HBD, HBA).
-- Sample public-ish unrelated SMILES (small built-in library of common
-  non-glycoside chemotypes + RDKit-generated variants) and keep those inside
-  expanded property windows with low ECFP4 Tanimoto to any active (<0.3).
-- Target ~20 decoys per active (≈80 total) for the scaffold; enlarge later.
+- Sample public-ish unrelated SMILES (common non-glycoside chemotypes +
+  RDKit-generated variants) and keep those inside expanded property windows
+  with low ECFP4 Tanimoto to any active (<0.3).
+- v1 target ≈12–15 decoys per active (~100–120 total).
 
 These are NOT DUD-E official decoys — property-matched custom set for an open
-methods benchmark. Document provenance in decoys_v0.json.
+methods benchmark. Document provenance in decoys_v*.json.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import random
@@ -28,11 +29,11 @@ OUT = ROOT / "data" / "processed" / "decoys"
 
 # Unrelated public chemotypes (common building blocks / drugs) — not GlgE literature actives
 SEED_SMILES = [
-    "CC(=O)Oc1ccccc1C(=O)O",  # aspirin
-    "CC(C)Cc1ccc(cc1)C(C)C(=O)O",  # ibuprofen
-    "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",  # caffeine
-    "CC(=O)NC1=CC=C(C=C1)O",  # acetaminophen
-    "C1=CC=C(C=C1)C(=O)O",  # benzoic acid
+    "CC(=O)Oc1ccccc1C(=O)O",
+    "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+    "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+    "CC(=O)NC1=CC=C(C=C1)O",
+    "C1=CC=C(C=C1)C(=O)O",
     "CC1=CC(=NO1)C(=O)NC2=CC=C(C=C2)C(F)(F)F",
     "CCOC(=O)C1=CC=CC=C1N",
     "CC(C)NCC(O)COc1cccc2ccccc12",
@@ -58,6 +59,22 @@ SEED_SMILES = [
     "CC1CCCCC1C(=O)Nc2ccccc2",
     "O=C(c1ccccc1)c1ccccc1",
     "NS(=O)(=O)c1ccc(N)cc1",
+    # Extra seeds for v1 enlargement (still common public chemotypes)
+    "CC1=CC(=O)c2ccccc2C1=O",
+    "COc1ccc(CCN)cc1",
+    "CC(=O)c1ccc(O)cc1",
+    "Nc1ccc(S(=O)(=O)N)cc1",
+    "c1ccc2c(c1)nc(N)s2",
+    "CCN1CCCC1C(=O)Nc2ccccc2",
+    "Fc1ccc(cc1)C(=O)N",
+    "CC(C)(C)c1ccc(O)cc1",
+    "O=C(Nc1ccccc1)Nc1ccccc1",
+    "COc1cc(OC)cc(C(=O)O)c1",
+    "CC1=NC=CN1Cc2ccc(Cl)cc2",
+    "c1cnc2ccc(Cl)cc2c1",
+    "CC(=O)N1CCN(CC1)c2ccc(F)cc2",
+    "O=C1CCC(=O)N1",
+    "CC(O)C(=O)Nc1ccccc1",
 ]
 
 
@@ -83,7 +100,6 @@ def in_window(p, windows, tol):
 
 
 def mutate_smiles(smiles: str, rng: random.Random) -> str | None:
-    """Conservative enumeration via RDKit reaction (aromatic H → substituent)."""
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return None
@@ -92,6 +108,7 @@ def mutate_smiles(smiles: str, rng: random.Random) -> str | None:
         "[cH:1]>>[c:1]Cl",
         "[cH:1]>>[c:1]F",
         "[cH:1]>>[c:1]OC",
+        "[cH:1]>>[c:1]C(=O)O",
         "[N;H1;!$(NC=O):1]>>[N:1]C",
     ]
     smarts = rng.choice(rxn_smarts)
@@ -122,9 +139,9 @@ def embed(mol: Chem.Mol) -> Chem.Mol:
     return m
 
 
-def main() -> int:
+def build(tag: str, active_json: Path, target_n: int, seed: int) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    actives = json.loads((LIG / "actives_v0.json").read_text())
+    actives = json.loads(active_json.read_text())
     active_mols = []
     for a in actives:
         m = Chem.MolFromSmiles(a["smiles"])
@@ -142,14 +159,12 @@ def main() -> int:
         "hbd": (min(hbds), max(hbds)),
         "hba": (min(hbas), max(hbas)),
     }
-    # sugars are polar — widen logP/TPSA so non-glycoside decoys can match poorly;
-    # use generous tolerances so we get non-sugar decoys in a polar-active set.
     tol = {"mw": 120.0, "logp": 4.0, "tpsa": 120.0, "hbd": 6, "hba": 8}
 
-    rng = random.Random(42)
+    rng = random.Random(seed)
     candidates = list(SEED_SMILES)
     for s in list(SEED_SMILES):
-        for _ in range(8):
+        for _ in range(12):
             mut = mutate_smiles(s, rng)
             if mut:
                 candidates.append(mut)
@@ -157,7 +172,7 @@ def main() -> int:
     decoys = []
     seen = set()
     for smi in candidates:
-        if len(decoys) >= 80:
+        if len(decoys) >= target_n:
             break
         mol = Chem.MolFromSmiles(smi)
         if mol is None:
@@ -165,23 +180,20 @@ def main() -> int:
         can = Chem.MolToSmiles(mol)
         if can in seen:
             continue
-        # skip if too similar to an active
         fp = fps(mol)
         if max(DataStructs.TanimotoSimilarity(fp, afp) for _, _, afp, _ in active_mols) >= 0.30:
             continue
         p = props(mol)
         if not in_window(p, windows, tol):
             continue
-        # Prefer non-glycoside: reject molecules with >2 sugar-like rings heuristic
         if rdMolDescriptors.CalcNumAliphaticRings(mol) >= 3 and p["tpsa"] > 180:
             continue
         seen.add(can)
         decoys.append({"smiles": can, **p, "label": 0, "activity_class": "property_matched_decoy"})
 
-    # If still short, relax Tanimoto and property filters
-    if len(decoys) < 40:
+    if len(decoys) < max(40, target_n // 2):
         for smi in candidates:
-            if len(decoys) >= 60:
+            if len(decoys) >= target_n:
                 break
             mol = Chem.MolFromSmiles(smi)
             if mol is None:
@@ -193,12 +205,12 @@ def main() -> int:
             if max(DataStructs.TanimotoSimilarity(fp, afp) for _, _, afp, _ in active_mols) >= 0.40:
                 continue
             p = props(mol)
-            if abs(p["mw"] - sum(mws) / len(mws)) > 200:
+            if abs(p["mw"] - sum(mws) / len(mws)) > 220:
                 continue
             seen.add(can)
             decoys.append({"smiles": can, **p, "label": 0, "activity_class": "property_matched_decoy_relaxed"})
 
-    w_all = Chem.SDWriter(str(OUT / "decoys_v0.sdf"))
+    w_all = Chem.SDWriter(str(OUT / f"decoys_{tag}.sdf"))
     rows = []
     for i, d in enumerate(decoys, start=1):
         mol = Chem.MolFromSmiles(d["smiles"])
@@ -209,7 +221,7 @@ def main() -> int:
         rows.append({"id": did, **d, "n_heavy": mol.GetNumHeavyAtoms()})
     w_all.close()
 
-    with (OUT / "decoys_v0.tsv").open("w", newline="") as fh:
+    with (OUT / f"decoys_{tag}.tsv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()
         w.writerows(rows)
@@ -217,9 +229,12 @@ def main() -> int:
     meta = {
         "n_decoys": len(rows),
         "n_actives_reference": len(active_mols),
+        "active_set": active_json.name,
         "property_windows": windows,
         "tolerances": tol,
         "max_tanimoto_to_active": 0.3,
+        "target_n": target_n,
+        "rng_seed": seed,
         "caveat": (
             "Custom property-matched decoys for an open scaffold — not DUD-E. "
             "GlgE actives are highly polar carbohydrates; decoys are intentionally "
@@ -227,9 +242,24 @@ def main() -> int:
         ),
         "decoys": rows,
     }
-    (OUT / "decoys_v0.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print("n_decoys", len(rows))
-    print("Wrote", OUT / "decoys_v0.tsv")
+    (OUT / f"decoys_{tag}.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print("n_decoys", len(rows), f"({tag})")
+    print("Wrote", OUT / f"decoys_{tag}.tsv")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="v1")
+    ap.add_argument("--actives", default=None)
+    ap.add_argument("--target", type=int, default=100)
+    ap.add_argument("--seed", type=int, default=42)
+    args = ap.parse_args()
+    actives = Path(args.actives) if args.actives else LIG / f"actives_{args.tag}.json"
+    if args.tag == "v0" and not args.actives:
+        actives = LIG / "actives_v0.json"
+        build("v0", actives, target_n=60, seed=42)
+    else:
+        build(args.tag, actives, target_n=args.target, seed=args.seed)
     return 0
 
 
