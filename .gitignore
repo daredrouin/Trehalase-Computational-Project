@@ -10,3 +10,5 @@ venv/
 data/processed/*.ckp.gz
 data/processed/*.model.gz
 data/processed/docking/*.mol
+glge/results/**/*.pdbqt
+glge/results/**/*.mol

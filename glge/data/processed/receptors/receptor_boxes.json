@@ -1,0 +1,295 @@
+{
+  "receptors": {
+    "4U31": {
+      "pdb_id": "4U31",
+      "protein_pdb": "data/processed/receptors/4U31_protein.pdb",
+      "n_protein_atoms": 10359,
+      "pocket_ligands": [
+        "GPM",
+        "GLC"
+      ],
+      "n_ligand_atoms": 27,
+      "center_xyz": [
+        25.328,
+        -31.946,
+        279.28
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        26.66
+      ],
+      "box_chain": "C",
+      "ligand_atom_sample": [
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C1"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C2"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C3"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C4"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C5"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C6"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "C7"
+        },
+        {
+          "chain": "C",
+          "resname": "GPM",
+          "resi": 1,
+          "atom": "O2"
+        }
+      ],
+      "role": "primary_VS_receptor_Sco_GlgEI_V279S_MCP"
+    },
+    "4U2Y": {
+      "pdb_id": "4U2Y",
+      "protein_pdb": "data/processed/receptors/4U2Y_protein.pdb",
+      "n_protein_atoms": 10276,
+      "pocket_ligands": [
+        "RZM"
+      ],
+      "n_ligand_atoms": 22,
+      "center_xyz": [
+        25.319,
+        -31.781,
+        277.629
+      ],
+      "box_size": [
+        22.0,
+        22.433,
+        24.091
+      ],
+      "box_chain": "A",
+      "ligand_atom_sample": [
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "O6'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "C6'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "C5'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "C2'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "C1'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "O1'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "C3'"
+        },
+        {
+          "chain": "A",
+          "resname": "RZM",
+          "resi": 701,
+          "atom": "O3'"
+        }
+      ],
+      "role": "Sco_GlgEI_V279S_DDGIM_RZM"
+    },
+    "4U33": {
+      "pdb_id": "4U33",
+      "protein_pdb": "data/processed/receptors/4U33_protein.pdb",
+      "n_protein_atoms": 31458,
+      "pocket_ligands": [
+        "GLC"
+      ],
+      "n_ligand_atoms": 23,
+      "center_xyz": [
+        -2.144,
+        7.306,
+        72.064
+      ],
+      "box_size": [
+        23.028,
+        23.377,
+        22.728
+      ],
+      "box_chain": "G",
+      "ligand_atom_sample": [
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C1"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C2"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C3"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C4"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C5"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C6"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "O1"
+        },
+        {
+          "chain": "G",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "O2"
+        }
+      ],
+      "role": "Mtb_GlgE_maltose_crosscheck"
+    },
+    "4U3C": {
+      "pdb_id": "4U3C",
+      "protein_pdb": "data/processed/receptors/4U3C_protein.pdb",
+      "n_protein_atoms": 31398,
+      "pocket_ligands": [
+        "GLC"
+      ],
+      "n_ligand_atoms": 35,
+      "center_xyz": [
+        -24.429,
+        -20.754,
+        58.067
+      ],
+      "box_size": [
+        28.42,
+        25.982,
+        24.392
+      ],
+      "box_chain": "H",
+      "ligand_atom_sample": [
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C1"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C2"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C3"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C4"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C5"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "C6"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "O1"
+        },
+        {
+          "chain": "H",
+          "resname": "GLC",
+          "resi": 1,
+          "atom": "O2"
+        }
+      ],
+      "role": "Mtb_GlgE_maltohexaose_crosscheck"
+    }
+  },
+  "notes": [
+    "Primary enrichment receptor: 4U31 (Sco GlgEI-V279S + MCP).",
+    "Box centered on crystallographic inhibitor/substrate atoms.",
+    "Protein-only PDB written; convert to PDBQT with Open Babel (-xr) before Vina.",
+    "No protonation enumeration / no MD refinement in this scaffold."
+  ]
+}

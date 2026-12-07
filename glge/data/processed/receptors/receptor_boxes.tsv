@@ -1,0 +1,5 @@
+pdb_id	role	center_x	center_y	center_z	size_x	size_y	size_z	protein_pdb
+4U31	primary_VS_receptor_Sco_GlgEI_V279S_MCP	25.328	-31.946	279.28	22.0	22.0	26.66	data/processed/receptors/4U31_protein.pdb
+4U2Y	Sco_GlgEI_V279S_DDGIM_RZM	25.319	-31.781	277.629	22.0	22.433	24.091	data/processed/receptors/4U2Y_protein.pdb
+4U33	Mtb_GlgE_maltose_crosscheck	-2.144	7.306	72.064	23.028	23.377	22.728	data/processed/receptors/4U33_protein.pdb
+4U3C	Mtb_GlgE_maltohexaose_crosscheck	-24.429	-20.754	58.067	28.42	25.982	24.392	data/processed/receptors/4U3C_protein.pdb
