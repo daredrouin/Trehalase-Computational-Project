@@ -7,25 +7,21 @@
 - Structural / comparative map of Mtb trehalase Rv2402
 - Tooling now: **Python + RDKit + PyMOL scripts** (MD deferred)
 - First publication aim: **methods note** after Option A
-- Public data only; no docking scores claimed as activity
+- Public data only; docking scores are **not** claimed as activity
 
 ## Quick start
 
 ```bash
 python3 -m pip install -r requirements.txt
+# System tools (Ubuntu examples):
+#   sudo apt-get install -y mafft openbabel
+#   # IQ-TREE2 and AutoDock Vina (pip: vina) also required for full Option A
+
 bash scripts/run_intake.sh
-```
-
-Or step-by-step:
-
-```bash
-python3 scripts/download_public_data.py   # UniProt + AlphaFold v6 + InterPro
-python3 scripts/reconcile_sequences.py    # UniProt 680 vs MycoBrowser 642
-python3 scripts/qc_alphafold_plddt.py      # pLDDT QC + figures/
-python3 scripts/pocket_scan.py            # putative GH15 pocket
-python3 scripts/prepare_orthologs.py      # seed ortholog FASTA/TSV
-python3 scripts/render_structure_views.py # headless 3D/domain figures
-python3 scripts/prep_ligands_rdkit.py     # trehalose ± controls (SDF)
+python3 scripts/prep_ligands_rdkit.py
+python3 scripts/align_gh15_templates.py
+python3 scripts/run_phylogeny.py
+python3 scripts/dock_vina.py
 
 # Optional if PyMOL is installed:
 pymol -cq scripts/visualize_structure.pml
@@ -35,28 +31,26 @@ pymol -cq scripts/visualize_structure.pml
 
 | Path | Contents |
 |------|----------|
-| `data/raw/` | Downloaded public assets (UniProt, AF-P71741, InterPro, ortholog dumps) |
-| `data/processed/` | QC summaries, pocket tables, seed orthologs, ligand SDFs |
-| `figures/` | pLDDT traces, domain views, headless structure renders |
-| `scripts/` | Reproducible intake pipeline |
+| `data/raw/` | UniProt, AF-P71741 v6, InterPro, GH15 templates, ortholog dumps |
+| `data/processed/` | QC, GH15 maps, MSA/tree, conservation, docking |
+| `figures/` | pLDDT, conservation, docking score plots |
+| `scripts/` | Reproducible pipeline |
 
-## Key intake findings (reproducible)
+## Key findings (reproducible)
 
-- **Sequence reconciliation:** UniProt/AF **680 aa**; MycoBrowser Rv2402 CDS **642 aa** = UniProt residues **39–680** (N-terminal +38 aa on UniProt). Numbering map: `UniProt = MycoBrowser + 38`.
-- **AlphaFold:** `AF-P71741-F1-model_v6.pdb`; mean pLDDT ≈ **88.8**; GH15-like domain (292–603) mean ≈ **92.4**; UniProt-only N-terminus (1–38) mean ≈ **32.5** (low confidence).
-- **Domains:** Pfam **PF19291** TREH_N (52–128); **PF00723** GH15 (292–603); InterPro **IPR011613** GH15-like.
-- **Putative pocket:** grid cavity scan in high-pLDDT GH15 core; acidic lining candidates near top pocket include **Asp340** and **Asp420** (hypothesis only — confirm vs GH15 templates + docking).
-- **Ortholog seed:** 20 sequences (`data/processed/orthologs_seed.fasta`) for MAFFT/IQ-TREE; broader dump in `data/raw/mycobacterial_trehalase_ec328.fasta`.
+- **Sequence:** UniProt/AF **680 aa**; MycoBrowser **642 aa** = UniProt **39–680** (`UniProt = MycoBrowser + 38`).
+- **AlphaFold v6:** mean pLDDT ≈ **88.8**; GH15-like (292–603) ≈ **92.4**; N-term 1–38 ≈ **32.5**.
+- **GH15 map:** **Glu467** ↔ template Glu179 (1GAI/1AGM/1DOG). Asp340/Asp420 = conserved pocket lining, **not** the catalytic map. Glu400 map unresolved (Thr546 weak).
+- **Phylogeny:** MAFFT + IQ-TREE2 on 20-seed set; model **Q.pfam+R4**; pocket/catalytic columns highly conserved in mycobacteria.
+- **Docking (Vina):** trehalose **−6.70** > glucose **−6.28** > maltose **−6.01** kcal/mol (small gaps; carbohydrate caveats).
 
-## Still to do (toward methods note)
+## Toward methods note
 
-1. Structural alignment to GH15 templates / CAZy GH15 references  
-2. MSA + phylogeny (MAFFT + IQ-TREE) on seed (± CD-HIT expansion)  
-3. Docking: trehalose + analogs + negatives (Vina/GNINA); pocket validation  
-4. Residue conservation table mapped onto pocket lining  
-5. Methods-note draft with figures and open pipeline citation  
+- Draft lives in the project store (`docs/option-a-methods-note-draft.md`).
+- Still useful before review-ready: PyMOL pose figures, tree graphic, prose polish.
 
 ## References (public)
 
 - UniProt [P71741](https://www.uniprot.org/uniprotkb/P71741/entry) · MycoBrowser [Rv2402](https://mycobrowser.epfl.ch/genes/Rv2402) · AlphaFold [P71741](https://alphafold.ebi.ac.uk/entry/P71741)
 - Carroll et al., 2007 (mycobacterial trehalase enzymology)
+- PDB GH15 templates: 1GAI, 1AGM, 1DOG

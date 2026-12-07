@@ -7,3 +7,6 @@ __pycache__/
 .env
 .venv/
 venv/
+data/processed/*.ckp.gz
+data/processed/*.model.gz
+data/processed/docking/*.mol

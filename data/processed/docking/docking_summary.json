@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "ligand": "alpha_alpha_trehalose",
+      "role": "native_substrate",
+      "best_affinity_kcal_mol": -6.7,
+      "n_poses": 10,
+      "center_xyz": [
+        -9.121,
+        9.798,
+        8.725
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ],
+      "poses_file": "data/processed/docking/alpha_alpha_trehalose_poses.pdbqt"
+    },
+    {
+      "ligand": "maltose",
+      "role": "negative_control",
+      "best_affinity_kcal_mol": -6.011,
+      "n_poses": 7,
+      "center_xyz": [
+        -9.121,
+        9.798,
+        8.725
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ],
+      "poses_file": "data/processed/docking/maltose_poses.pdbqt"
+    },
+    {
+      "ligand": "glucose",
+      "role": "product_fragment",
+      "best_affinity_kcal_mol": -6.281,
+      "n_poses": 10,
+      "center_xyz": [
+        -9.121,
+        9.798,
+        8.725
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ],
+      "poses_file": "data/processed/docking/glucose_poses.pdbqt"
+    }
+  ],
+  "pose_energies": [
+    {
+      "ligand": "alpha_alpha_trehalose",
+      "affinities": [
+        -6.7,
+        -6.676,
+        -5.868,
+        -5.799,
+        -5.616,
+        -5.577,
+        -5.57,
+        -5.008,
+        -5.008,
+        -4.354
+      ]
+    },
+    {
+      "ligand": "maltose",
+      "affinities": [
+        -6.011,
+        -4.575,
+        -4.233,
+        -3.805,
+        -3.566,
+        -3.546,
+        -3.163
+      ]
+    },
+    {
+      "ligand": "glucose",
+      "affinities": [
+        -6.281,
+        -6.191,
+        -6.178,
+        -6.084,
+        -6.062,
+        -5.924,
+        -5.796,
+        -5.683,
+        -5.201,
+        -5.048
+      ]
+    }
+  ],
+  "interpretation": {
+    "scoring_function": "vina",
+    "exhaustiveness": 8,
+    "receptor": "AF-P71741 v6, residues 1\u201338 removed",
+    "box_center_source": "0.5*(pocket_scan cavity center + Glu467 CA)",
+    "refined_catalytic_midpoint_unused_for_box": [
+      -11.371,
+      14.18,
+      6.463
+    ],
+    "best_ranked_ligand": "alpha_alpha_trehalose",
+    "trehalose_vs_maltose_delta": -0.689,
+    "trehalose_vs_glucose_delta": -0.419,
+    "caveats": [
+      "Docking scores are not binding affinities or enzymatic inhibition.",
+      "AlphaFold side-chain placement near the pocket may be imperfect; no MD.",
+      "Vina is not optimized for highly polar carbohydrate scoring.",
+      "Box was defined from a geometric cavity scan, not a co-crystal pose.",
+      "Use rank-order vs maltose/glucose only as a qualitative sanity check."
+    ],
+    "score_summary": {
+      "trehalose_kcal_mol": -6.7,
+      "glucose_kcal_mol": -6.281,
+      "maltose_kcal_mol": -6.011,
+      "note": "Trehalose ranks best among the three but margins are small (<1 kcal/mol); do not over-interpret carbohydrate Vina scores."
+    }
+  }
+}

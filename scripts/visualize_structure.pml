@@ -23,11 +23,14 @@ color gray70, nterm_uniprot_only
 show surface, gh15
 set transparency, 0.4, gh15
 
-# Emphasize acidic lining candidates if present (edit after pocket_scan)
-# Example placeholders — replace with residues from data/processed/putative_active_site_residues.tsv
-# select acid_cand, af and resi 000+000 and name CA
-# show sticks, acid_cand
-# color orange, acid_cand
+# Catalytic / pocket residues (UniProt numbering; see catalytic_residue_refinement.tsv)
+select cat_glu467, af and resi 467
+select pocket_acids, af and resi 340+420+583+471
+select pocket_arom, af and resi 337+466
+show sticks, cat_glu467 or pocket_acids or pocket_arom
+color orange, cat_glu467
+color yellow, pocket_acids
+color cyan, pocket_arom
 
 show spheres, pockets
 set sphere_scale, 1.2, pockets

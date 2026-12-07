@@ -1,0 +1,133 @@
+{
+  "msa": "data/processed/orthologs_seed_mafft.fasta",
+  "iqtree_prefix": "data/processed/orthologs_seed_iqtree",
+  "treefile": "data/processed/orthologs_seed_iqtree.treefile",
+  "model_file": "data/processed/orthologs_seed_iqtree.iqtree",
+  "n_sequences": 20,
+  "n_mycobacterial_for_conservation": 17,
+  "conservation_table": "data/processed/pocket_conservation.tsv",
+  "focal_residues": [
+    337,
+    339,
+    340,
+    420,
+    466,
+    467,
+    471,
+    546,
+    583
+  ],
+  "conservation_rows": [
+    {
+      "uniprot_resi": 337,
+      "focal_aa": "W",
+      "msa_column": 366,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "W",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "W": 17
+      }
+    },
+    {
+      "uniprot_resi": 339,
+      "focal_aa": "R",
+      "msa_column": 368,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "R",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "R": 17
+      }
+    },
+    {
+      "uniprot_resi": 340,
+      "focal_aa": "D",
+      "msa_column": 369,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "D",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "D": 17
+      }
+    },
+    {
+      "uniprot_resi": 420,
+      "focal_aa": "D",
+      "msa_column": 479,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "D",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "D": 17
+      }
+    },
+    {
+      "uniprot_resi": 466,
+      "focal_aa": "W",
+      "msa_column": 526,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "W",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "W": 17
+      }
+    },
+    {
+      "uniprot_resi": 467,
+      "focal_aa": "E",
+      "msa_column": 527,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "E",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "E": 17
+      }
+    },
+    {
+      "uniprot_resi": 471,
+      "focal_aa": "E",
+      "msa_column": 545,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "E",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "E": 17
+      }
+    },
+    {
+      "uniprot_resi": 546,
+      "focal_aa": "T",
+      "msa_column": 636,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 0.882,
+      "top_aa": "T",
+      "top_aa_frac": 0.882,
+      "counts": {
+        "T": 15,
+        "L": 1,
+        "V": 1
+      }
+    },
+    {
+      "uniprot_resi": 583,
+      "focal_aa": "D",
+      "msa_column": 673,
+      "myco_n": 17,
+      "conservation_frac_focal_aa": 1.0,
+      "top_aa": "D",
+      "top_aa_frac": 1.0,
+      "counts": {
+        "D": 17
+      }
+    }
+  ],
+  "best_fit_model_line": "Best-fit model according to BIC: Q.pfam+R4"
+}
