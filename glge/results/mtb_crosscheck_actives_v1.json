@@ -1,0 +1,150 @@
+{
+  "4U33": [
+    {
+      "id": "MCP",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -7.629,
+      "score": 7.629,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/MCP_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -7.535,
+      "score": 7.535,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/DDGIM_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM_P1",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -7.341,
+      "score": 7.341,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/DDGIM_P1_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM_P2",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -6.326,
+      "score": 6.326,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/DDGIM_P2_poses.pdbqt"
+    },
+    {
+      "id": "M1P",
+      "label": 1,
+      "activity_class": "natural_substrate",
+      "vina_kcal_mol": -7.636,
+      "score": 7.636,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/M1P_poses.pdbqt"
+    },
+    {
+      "id": "MALTOSE",
+      "label": 1,
+      "activity_class": "crystallographic_binder",
+      "vina_kcal_mol": -7.633,
+      "score": 7.633,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/MALTOSE_poses.pdbqt"
+    },
+    {
+      "id": "GPM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -7.058,
+      "score": 7.058,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/GPM_poses.pdbqt"
+    },
+    {
+      "id": "DIM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -5.465,
+      "score": 5.465,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u33_actives_v1/DIM_poses.pdbqt"
+    }
+  ],
+  "4U3C": [
+    {
+      "id": "MCP",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -5.518,
+      "score": 5.518,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/MCP_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -4.677,
+      "score": 4.677,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/DDGIM_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM_P1",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -4.952,
+      "score": 4.952,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/DDGIM_P1_poses.pdbqt"
+    },
+    {
+      "id": "DDGIM_P2",
+      "label": 1,
+      "activity_class": "published_inhibitor_uM",
+      "vina_kcal_mol": -5.376,
+      "score": 5.376,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/DDGIM_P2_poses.pdbqt"
+    },
+    {
+      "id": "M1P",
+      "label": 1,
+      "activity_class": "natural_substrate",
+      "vina_kcal_mol": -5.043,
+      "score": 5.043,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/M1P_poses.pdbqt"
+    },
+    {
+      "id": "MALTOSE",
+      "label": 1,
+      "activity_class": "crystallographic_binder",
+      "vina_kcal_mol": -5.059,
+      "score": 5.059,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/MALTOSE_poses.pdbqt"
+    },
+    {
+      "id": "GPM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -4.541,
+      "score": 4.541,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/GPM_poses.pdbqt"
+    },
+    {
+      "id": "DIM",
+      "label": 1,
+      "activity_class": "active_fragment",
+      "vina_kcal_mol": -3.953,
+      "score": 3.953,
+      "sf_name": "vina",
+      "poses_file": "results/docking_4u3c_actives_v1/DIM_poses.pdbqt"
+    }
+  ]
+}

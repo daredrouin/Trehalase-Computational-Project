@@ -1,0 +1,15 @@
+# GlgE VS benchmark (Option C) — pinned for reproducibility
+rdkit==2026.9.3
+biopython==1.88
+numpy==2.5.5
+matplotlib==3.11.2
+pandas==3.1.2
+requests==2.34.2
+vina==1.2.7
+meeko==0.8.0
+gemmi==0.7.5
+scipy==1.18.1
+
+# System (not pip): openbabel
+# Optional GUI: PyMOL
+# Optional alternate ML scorer: GNINA — not required; v1 uses Vinardo as second baseline

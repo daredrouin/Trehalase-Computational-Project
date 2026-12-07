@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Light PAINS / simple ADMET-like filters for the GlgE v0 set.
+"""Light PAINS / simple ADMET-like filters for the GlgE benchmark set.
 
 Uses RDKit FilterCatalog PAINS_A/B/C when available, plus simple Lipinski-ish
 and polar-surface flags. Carbohydrate actives are expected to fail drug-like
@@ -8,6 +8,7 @@ rules — document that honestly.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -45,24 +46,29 @@ def lipinski_violations(mol) -> dict:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", dest="tag", default="v1", choices=["v0", "v1"])
+    args = ap.parse_args()
+
     OUT.mkdir(parents=True, exist_ok=True)
     pains = build_pains()
-    actives = json.loads((LIG / "actives_v0.json").read_text())
-    decoys = json.loads((DEC / "decoys_v0.json").read_text())["decoys"]
+    actives = json.loads((LIG / f"actives_{args.tag}.json").read_text())
+    decoys = json.loads((DEC / f"decoys_{args.tag}.json").read_text())["decoys"]
 
     rows = []
     for a in actives:
         mol = Chem.MolFromSmiles(a["smiles"])
         hits = pains.GetMatches(mol)
-        row = {
-            "id": a["id"],
-            "set": "active",
-            "activity_class": a["activity_class"],
-            "pains_hit": bool(hits),
-            "pains_names": ";".join(h.GetDescription() for h in hits) if hits else "",
-            **lipinski_violations(mol),
-        }
-        rows.append(row)
+        rows.append(
+            {
+                "id": a["id"],
+                "set": "active",
+                "activity_class": a["activity_class"],
+                "pains_hit": bool(hits),
+                "pains_names": ";".join(h.GetDescription() for h in hits) if hits else "",
+                **lipinski_violations(mol),
+            }
+        )
     for d in decoys:
         mol = Chem.MolFromSmiles(d["smiles"])
         hits = pains.GetMatches(mol)
@@ -77,13 +83,14 @@ def main() -> int:
             }
         )
 
-    tsv = OUT / "pains_admet_v0.tsv"
+    tsv = OUT / f"pains_admet_{args.tag}.tsv"
     with tsv.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()
         w.writerows(rows)
 
     summary = {
+        "set": args.tag,
         "n": len(rows),
         "n_pains_hits": sum(1 for r in rows if r["pains_hit"]),
         "n_actives_lipinski_fail": sum(
@@ -96,11 +103,11 @@ def main() -> int:
             "GlgE carbohydrate actives are expected to violate classical Lipinski rules.",
             "PAINS filters are tuned for aromatic medchem; sugar inhibitors may be false-clean or false-flagged.",
             "These filters triage library noise — they do not validate antibacterial activity.",
-            "Small n_actives=4 limits any filter enrichment interpretation.",
+            f"n_actives={len(actives)} still small; filter enrichment interpretation is limited.",
         ],
         "rows": rows,
     }
-    (OUT / "pains_admet_v0.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (OUT / f"pains_admet_{args.tag}.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({k: summary[k] for k in summary if k != "rows"}, indent=2))
     print("Wrote", tsv)
     return 0

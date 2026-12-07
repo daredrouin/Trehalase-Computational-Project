@@ -61,4 +61,4 @@ Methods-note draft (project store): awaiting Dare review on Glu467 vs Asp340/420
 
 ## Option C — GlgE VS benchmark
 
-See [`glge/README.md`](glge/README.md). Scaffold for an open docking/enrichment benchmark using published µM GlgE inhibitors (MCP, DDGIM) against Sco GlgEI-V279S (4U31) with Mtb cross-check structures.
+See [`glge/README.md`](glge/README.md). Open docking/enrichment **methods/data** benchmark (v1: 8 actives + 100 decoys) on Sco GlgEI-V279S (4U31) with Mtb cross-check; framing = negative enrichment + usable pose recovery. Pinned deps in `glge/requirements.txt`.

@@ -1,0 +1,101 @@
+{
+  "enrichment_4u31": {
+    "n": 108,
+    "n_actives": 8,
+    "n_decoys": 100,
+    "EF_1pct": 0.0,
+    "EF_5pct": 2.25,
+    "EF_10pct": 1.2272727272727273,
+    "ROC_AUC": 0.44500000000000006,
+    "BEDROC_alpha20_approx": 0.008738783734532189,
+    "receptor": "4U31",
+    "n_library": 108,
+    "set": "v1",
+    "scoring_function": "vina",
+    "exhaustiveness": 8,
+    "active_ranks": {
+      "M1P": {
+        "rank": 6,
+        "kcal_mol": -8.235
+      },
+      "MCP": {
+        "rank": 25,
+        "kcal_mol": -7.508
+      },
+      "DDGIM": {
+        "rank": 29,
+        "kcal_mol": -7.431
+      },
+      "MALTOSE": {
+        "rank": 56,
+        "kcal_mol": -7.065
+      },
+      "GPM": {
+        "rank": 68,
+        "kcal_mol": -6.899
+      },
+      "DDGIM_P2": {
+        "rank": 93,
+        "kcal_mol": -6.421
+      },
+      "DDGIM_P1": {
+        "rank": 96,
+        "kcal_mol": -6.367
+      },
+      "DIM": {
+        "rank": 107,
+        "kcal_mol": -5.681
+      }
+    },
+    "caveats": [
+      "n_actives=8 is small \u2014 EF/AUC are unstable and illustrative only.",
+      "Published GlgE inhibitors are weak (~\u00b5M).",
+      "Custom property-matched decoys (not DUD-E).",
+      "Vina/Vinardo are limited for polar carbohydrates.",
+      "No MD. GNINA not used in this release (not installed in environment)."
+    ],
+    "pose_recovery": {
+      "MCP_vs_4U31_chainC": {
+        "rmsd_A": 1.659,
+        "n_xtal_heavy": 27,
+        "n_dock_heavy": 27,
+        "note": "Hungarian+Kabsch heavy-atom RMSD; MCP SMILES vs split GPM+GLC crystal"
+      },
+      "DDGIM_vs_4U2Y": {
+        "rmsd_A": 1.592,
+        "n_xtal_heavy": 22,
+        "n_dock_heavy": 22,
+        "vina_kcal_mol": -7.871,
+        "note": "CCD RZM SMILES redocked to 4U2Y"
+      }
+    }
+  },
+  "mtb_crosscheck": {
+    "4U33": {
+      "MCP": -7.629,
+      "DDGIM": -7.535,
+      "DDGIM_P1": -7.341,
+      "DDGIM_P2": -6.326,
+      "M1P": -7.636,
+      "MALTOSE": -7.633,
+      "GPM": -7.058,
+      "DIM": -5.465
+    },
+    "4U3C": {
+      "MCP": -5.518,
+      "DDGIM": -4.677,
+      "DDGIM_P1": -4.952,
+      "DDGIM_P2": -5.376,
+      "M1P": -5.043,
+      "MALTOSE": -5.059,
+      "GPM": -4.541,
+      "DIM": -3.953
+    }
+  },
+  "paths": {
+    "scores": "results/docking_4u31_v1_vina/scores_v1_vina.tsv",
+    "metrics": "results/docking_4u31_v1_vina/metrics_v1_vina.json",
+    "roc": "figures/glge_4u31_roc_v1_vina.png",
+    "hist": "figures/glge_4u31_score_hist_v1_vina.png"
+  }
+}
