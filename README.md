@@ -44,10 +44,14 @@ pymol -cq scripts/visualize_structure.pml
 - **Phylogeny:** MAFFT + IQ-TREE2 on 20-seed set; model **Q.pfam+R4**; pocket/catalytic columns highly conserved in mycobacteria.
 - **Docking (Vina):** trehalose **−6.70** > glucose **−6.28** > maltose **−6.01** kcal/mol (small gaps; carbohydrate caveats).
 
-## Toward methods note
+## Figures (Option A)
 
-- Draft lives in the project store (`docs/option-a-methods-note-draft.md`).
-- Still useful before review-ready: PyMOL pose figures, tree graphic, prose polish.
+```bash
+python3 scripts/render_pose_figure.py   # trehalose pose vs Glu467/pocket
+python3 scripts/render_tree_figure.py   # IQ-TREE seed cladogram
+```
+
+Methods-note draft (project store): awaiting Dare review on Glu467 vs Asp340/420 wording.
 
 ## References (public)
 
