@@ -1,0 +1,1403 @@
+{
+  "model_pdb": "data/raw/AF-P71741-F1-model_v6.pdb",
+  "method": "grid cavity heuristic in high-pLDDT GH15-like domain",
+  "gh15_window": {
+    "start": 292,
+    "end": 603
+  },
+  "grid_angstrom": 1.4,
+  "n_highconf_gh15_residues": 308,
+  "n_empty_voxels": 17455,
+  "n_clusters": 9,
+  "top_pockets": [
+    {
+      "rank": 1,
+      "n_grid_points": 17443,
+      "center_xyz": [
+        -6.871,
+        5.416,
+        10.987
+      ],
+      "n_lining_residues": 59,
+      "lining_residues": [
+        {
+          "residue": 339,
+          "resname": "Arg",
+          "plddt": 89.06,
+          "dist_to_pocket_center": 3.78,
+          "min_dist_to_cavity": 5.26,
+          "acidic": false
+        },
+        {
+          "residue": 340,
+          "resname": "Asp",
+          "plddt": 82.88,
+          "dist_to_pocket_center": 4.75,
+          "min_dist_to_cavity": 7.23,
+          "acidic": true
+        },
+        {
+          "residue": 343,
+          "resname": "Phe",
+          "plddt": 73.31,
+          "dist_to_pocket_center": 6.25,
+          "min_dist_to_cavity": 5.36,
+          "acidic": false
+        },
+        {
+          "residue": 424,
+          "resname": "Ser",
+          "plddt": 90.5,
+          "dist_to_pocket_center": 6.53,
+          "min_dist_to_cavity": 3.29,
+          "acidic": false
+        },
+        {
+          "residue": 465,
+          "resname": "Ile",
+          "plddt": 93.88,
+          "dist_to_pocket_center": 6.58,
+          "min_dist_to_cavity": 9.44,
+          "acidic": false
+        },
+        {
+          "residue": 342,
+          "resname": "Thr",
+          "plddt": 79.06,
+          "dist_to_pocket_center": 7.3,
+          "min_dist_to_cavity": 5.98,
+          "acidic": false
+        },
+        {
+          "residue": 420,
+          "resname": "Asp",
+          "plddt": 92.81,
+          "dist_to_pocket_center": 7.44,
+          "min_dist_to_cavity": 7.07,
+          "acidic": true
+        },
+        {
+          "residue": 421,
+          "resname": "Ile",
+          "plddt": 92.12,
+          "dist_to_pocket_center": 7.57,
+          "min_dist_to_cavity": 7.03,
+          "acidic": false
+        },
+        {
+          "residue": 338,
+          "resname": "Ile",
+          "plddt": 91.06,
+          "dist_to_pocket_center": 7.58,
+          "min_dist_to_cavity": 8.52,
+          "acidic": false
+        },
+        {
+          "residue": 341,
+          "resname": "Ser",
+          "plddt": 82.94,
+          "dist_to_pocket_center": 7.79,
+          "min_dist_to_cavity": 8.19,
+          "acidic": false
+        },
+        {
+          "residue": 337,
+          "resname": "Trp",
+          "plddt": 94.06,
+          "dist_to_pocket_center": 8.11,
+          "min_dist_to_cavity": 8.16,
+          "acidic": false
+        },
+        {
+          "residue": 466,
+          "resname": "Trp",
+          "plddt": 93.19,
+          "dist_to_pocket_center": 9.06,
+          "min_dist_to_cavity": 12.66,
+          "acidic": false
+        },
+        {
+          "residue": 539,
+          "resname": "Ser",
+          "plddt": 96.5,
+          "dist_to_pocket_center": 9.07,
+          "min_dist_to_cavity": 10.42,
+          "acidic": false
+        },
+        {
+          "residue": 423,
+          "resname": "Gly",
+          "plddt": 93.88,
+          "dist_to_pocket_center": 9.39,
+          "min_dist_to_cavity": 6.24,
+          "acidic": false
+        },
+        {
+          "residue": 542,
+          "resname": "Leu",
+          "plddt": 94.62,
+          "dist_to_pocket_center": 9.54,
+          "min_dist_to_cavity": 8.48,
+          "acidic": false
+        },
+        {
+          "residue": 425,
+          "resname": "Ile",
+          "plddt": 89.31,
+          "dist_to_pocket_center": 9.56,
+          "min_dist_to_cavity": 6.74,
+          "acidic": false
+        },
+        {
+          "residue": 481,
+          "resname": "Met",
+          "plddt": 96.94,
+          "dist_to_pocket_center": 9.67,
+          "min_dist_to_cavity": 7.45,
+          "acidic": false
+        },
+        {
+          "residue": 380,
+          "resname": "Val",
+          "plddt": 92.12,
+          "dist_to_pocket_center": 9.97,
+          "min_dist_to_cavity": 11.86,
+          "acidic": false
+        },
+        {
+          "residue": 315,
+          "resname": "Ala",
+          "plddt": 95.88,
+          "dist_to_pocket_center": 10.51,
+          "min_dist_to_cavity": 3.23,
+          "acidic": false
+        },
+        {
+          "residue": 345,
+          "resname": "Leu",
+          "plddt": 72.5,
+          "dist_to_pocket_center": 11.43,
+          "min_dist_to_cavity": 2.64,
+          "acidic": false
+        },
+        {
+          "residue": 346,
+          "resname": "Trp",
+          "plddt": 77.38,
+          "dist_to_pocket_center": 11.52,
+          "min_dist_to_cavity": 4.46,
+          "acidic": false
+        },
+        {
+          "residue": 314,
+          "resname": "Leu",
+          "plddt": 95.81,
+          "dist_to_pocket_center": 13.02,
+          "min_dist_to_cavity": 2.42,
+          "acidic": false
+        },
+        {
+          "residue": 333,
+          "resname": "Tyr",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 13.69,
+          "min_dist_to_cavity": 4.95,
+          "acidic": false
+        },
+        {
+          "residue": 335,
+          "resname": "Tyr",
+          "plddt": 97.0,
+          "dist_to_pocket_center": 13.79,
+          "min_dist_to_cavity": 4.94,
+          "acidic": false
+        },
+        {
+          "residue": 316,
+          "resname": "Ala",
+          "plddt": 97.06,
+          "dist_to_pocket_center": 13.92,
+          "min_dist_to_cavity": 3.23,
+          "acidic": false
+        },
+        {
+          "residue": 357,
+          "resname": "Ala",
+          "plddt": 79.94,
+          "dist_to_pocket_center": 15.3,
+          "min_dist_to_cavity": 3.74,
+          "acidic": false
+        },
+        {
+          "residue": 361,
+          "resname": "Phe",
+          "plddt": 85.62,
+          "dist_to_pocket_center": 15.6,
+          "min_dist_to_cavity": 4.78,
+          "acidic": false
+        },
+        {
+          "residue": 334,
+          "resname": "Arg",
+          "plddt": 97.38,
+          "dist_to_pocket_center": 15.78,
+          "min_dist_to_cavity": 3.74,
+          "acidic": false
+        },
+        {
+          "residue": 305,
+          "resname": "Leu",
+          "plddt": 96.5,
+          "dist_to_pocket_center": 16.26,
+          "min_dist_to_cavity": 3.45,
+          "acidic": false
+        },
+        {
+          "residue": 306,
+          "resname": "Thr",
+          "plddt": 94.62,
+          "dist_to_pocket_center": 16.52,
+          "min_dist_to_cavity": 2.88,
+          "acidic": false
+        },
+        {
+          "residue": 600,
+          "resname": "Val",
+          "plddt": 98.56,
+          "dist_to_pocket_center": 16.81,
+          "min_dist_to_cavity": 4.15,
+          "acidic": false
+        },
+        {
+          "residue": 317,
+          "resname": "Ser",
+          "plddt": 96.69,
+          "dist_to_pocket_center": 17.66,
+          "min_dist_to_cavity": 4.94,
+          "acidic": false
+        },
+        {
+          "residue": 303,
+          "resname": "Lys",
+          "plddt": 95.06,
+          "dist_to_pocket_center": 17.98,
+          "min_dist_to_cavity": 4.3,
+          "acidic": false
+        },
+        {
+          "residue": 358,
+          "resname": "Asp",
+          "plddt": 82.69,
+          "dist_to_pocket_center": 18.32,
+          "min_dist_to_cavity": 4.86,
+          "acidic": true
+        },
+        {
+          "residue": 318,
+          "resname": "Thr",
+          "plddt": 98.12,
+          "dist_to_pocket_center": 18.65,
+          "min_dist_to_cavity": 4.46,
+          "acidic": false
+        },
+        {
+          "residue": 307,
+          "resname": "Tyr",
+          "plddt": 95.0,
+          "dist_to_pocket_center": 18.8,
+          "min_dist_to_cavity": 4.68,
+          "acidic": false
+        },
+        {
+          "residue": 319,
+          "resname": "Thr",
+          "plddt": 97.94,
+          "dist_to_pocket_center": 18.82,
+          "min_dist_to_cavity": 3.65,
+          "acidic": false
+        },
+        {
+          "residue": 304,
+          "resname": "Gly",
+          "plddt": 96.62,
+          "dist_to_pocket_center": 19.42,
+          "min_dist_to_cavity": 3.15,
+          "acidic": false
+        },
+        {
+          "residue": 581,
+          "resname": "Thr",
+          "plddt": 85.0,
+          "dist_to_pocket_center": 19.49,
+          "min_dist_to_cavity": 4.48,
+          "acidic": false
+        },
+        {
+          "residue": 320,
+          "resname": "Ser",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 20.05,
+          "min_dist_to_cavity": 3.72,
+          "acidic": false
+        }
+      ],
+      "acidic_lining": [
+        {
+          "residue": 340,
+          "resname": "Asp",
+          "plddt": 82.88,
+          "dist_to_pocket_center": 4.75,
+          "min_dist_to_cavity": 7.23,
+          "acidic": true
+        },
+        {
+          "residue": 420,
+          "resname": "Asp",
+          "plddt": 92.81,
+          "dist_to_pocket_center": 7.44,
+          "min_dist_to_cavity": 7.07,
+          "acidic": true
+        },
+        {
+          "residue": 358,
+          "resname": "Asp",
+          "plddt": 82.69,
+          "dist_to_pocket_center": 18.32,
+          "min_dist_to_cavity": 4.86,
+          "acidic": true
+        },
+        {
+          "residue": 580,
+          "resname": "Glu",
+          "plddt": 87.81,
+          "dist_to_pocket_center": 22.27,
+          "min_dist_to_cavity": 2.97,
+          "acidic": true
+        },
+        {
+          "residue": 566,
+          "resname": "Glu",
+          "plddt": 96.38,
+          "dist_to_pocket_center": 22.7,
+          "min_dist_to_cavity": 4.61,
+          "acidic": true
+        },
+        {
+          "residue": 441,
+          "resname": "Glu",
+          "plddt": 80.56,
+          "dist_to_pocket_center": 25.17,
+          "min_dist_to_cavity": 3.01,
+          "acidic": true
+        }
+      ],
+      "putative_catalytic_candidates": [
+        {
+          "residue": 340,
+          "resname": "Asp",
+          "plddt": 82.88,
+          "dist_to_pocket_center": 4.75,
+          "min_dist_to_cavity": 7.23,
+          "acidic": true
+        },
+        {
+          "residue": 420,
+          "resname": "Asp",
+          "plddt": 92.81,
+          "dist_to_pocket_center": 7.44,
+          "min_dist_to_cavity": 7.07,
+          "acidic": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "n_grid_points": 4,
+      "center_xyz": [
+        0.456,
+        12.351,
+        5.196
+      ],
+      "n_lining_residues": 29,
+      "lining_residues": [
+        {
+          "residue": 335,
+          "resname": "Tyr",
+          "plddt": 97.0,
+          "dist_to_pocket_center": 3.33,
+          "min_dist_to_cavity": 2.96,
+          "acidic": false
+        },
+        {
+          "residue": 381,
+          "resname": "Met",
+          "plddt": 94.5,
+          "dist_to_pocket_center": 3.46,
+          "min_dist_to_cavity": 3.19,
+          "acidic": false
+        },
+        {
+          "residue": 336,
+          "resname": "Ala",
+          "plddt": 95.0,
+          "dist_to_pocket_center": 3.64,
+          "min_dist_to_cavity": 2.51,
+          "acidic": false
+        },
+        {
+          "residue": 337,
+          "resname": "Trp",
+          "plddt": 94.06,
+          "dist_to_pocket_center": 3.98,
+          "min_dist_to_cavity": 3.39,
+          "acidic": false
+        },
+        {
+          "residue": 382,
+          "resname": "Tyr",
+          "plddt": 95.94,
+          "dist_to_pocket_center": 4.54,
+          "min_dist_to_cavity": 3.72,
+          "acidic": false
+        },
+        {
+          "residue": 383,
+          "resname": "Gly",
+          "plddt": 96.62,
+          "dist_to_pocket_center": 6.15,
+          "min_dist_to_cavity": 5.45,
+          "acidic": false
+        },
+        {
+          "residue": 333,
+          "resname": "Tyr",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 6.6,
+          "min_dist_to_cavity": 6.31,
+          "acidic": false
+        },
+        {
+          "residue": 334,
+          "resname": "Arg",
+          "plddt": 97.38,
+          "dist_to_pocket_center": 6.73,
+          "min_dist_to_cavity": 6.28,
+          "acidic": false
+        },
+        {
+          "residue": 380,
+          "resname": "Val",
+          "plddt": 92.12,
+          "dist_to_pocket_center": 6.8,
+          "min_dist_to_cavity": 6.37,
+          "acidic": false
+        },
+        {
+          "residue": 315,
+          "resname": "Ala",
+          "plddt": 95.88,
+          "dist_to_pocket_center": 6.88,
+          "min_dist_to_cavity": 5.68,
+          "acidic": false
+        },
+        {
+          "residue": 414,
+          "resname": "Tyr",
+          "plddt": 91.81,
+          "dist_to_pocket_center": 6.98,
+          "min_dist_to_cavity": 5.97,
+          "acidic": false
+        },
+        {
+          "residue": 314,
+          "resname": "Leu",
+          "plddt": 95.81,
+          "dist_to_pocket_center": 7.09,
+          "min_dist_to_cavity": 5.77,
+          "acidic": false
+        },
+        {
+          "residue": 338,
+          "resname": "Ile",
+          "plddt": 91.06,
+          "dist_to_pocket_center": 7.29,
+          "min_dist_to_cavity": 6.85,
+          "acidic": false
+        },
+        {
+          "residue": 411,
+          "resname": "Asn",
+          "plddt": 96.19,
+          "dist_to_pocket_center": 7.58,
+          "min_dist_to_cavity": 6.94,
+          "acidic": false
+        },
+        {
+          "residue": 384,
+          "resname": "Val",
+          "plddt": 95.56,
+          "dist_to_pocket_center": 8.04,
+          "min_dist_to_cavity": 7.67,
+          "acidic": false
+        },
+        {
+          "residue": 390,
+          "resname": "Leu",
+          "plddt": 95.88,
+          "dist_to_pocket_center": 8.19,
+          "min_dist_to_cavity": 6.85,
+          "acidic": false
+        },
+        {
+          "residue": 413,
+          "resname": "Ala",
+          "plddt": 93.0,
+          "dist_to_pocket_center": 8.35,
+          "min_dist_to_cavity": 7.56,
+          "acidic": false
+        },
+        {
+          "residue": 332,
+          "resname": "Asp",
+          "plddt": 97.62,
+          "dist_to_pocket_center": 8.53,
+          "min_dist_to_cavity": 8.29,
+          "acidic": true
+        },
+        {
+          "residue": 313,
+          "resname": "Leu",
+          "plddt": 94.31,
+          "dist_to_pocket_center": 8.72,
+          "min_dist_to_cavity": 7.37,
+          "acidic": false
+        },
+        {
+          "residue": 340,
+          "resname": "Asp",
+          "plddt": 82.88,
+          "dist_to_pocket_center": 8.83,
+          "min_dist_to_cavity": 7.84,
+          "acidic": true
+        },
+        {
+          "residue": 410,
+          "resname": "Gly",
+          "plddt": 97.0,
+          "dist_to_pocket_center": 8.83,
+          "min_dist_to_cavity": 8.02,
+          "acidic": false
+        },
+        {
+          "residue": 379,
+          "resname": "Gln",
+          "plddt": 90.19,
+          "dist_to_pocket_center": 8.89,
+          "min_dist_to_cavity": 8.3,
+          "acidic": false
+        },
+        {
+          "residue": 312,
+          "resname": "Ala",
+          "plddt": 93.94,
+          "dist_to_pocket_center": 9.24,
+          "min_dist_to_cavity": 8.25,
+          "acidic": false
+        },
+        {
+          "residue": 339,
+          "resname": "Arg",
+          "plddt": 89.06,
+          "dist_to_pocket_center": 9.28,
+          "min_dist_to_cavity": 8.75,
+          "acidic": false
+        },
+        {
+          "residue": 388,
+          "resname": "Arg",
+          "plddt": 94.19,
+          "dist_to_pocket_center": 9.3,
+          "min_dist_to_cavity": 8.01,
+          "acidic": false
+        },
+        {
+          "residue": 341,
+          "resname": "Ser",
+          "plddt": 82.94,
+          "dist_to_pocket_center": 9.44,
+          "min_dist_to_cavity": 8.28,
+          "acidic": false
+        },
+        {
+          "residue": 387,
+          "resname": "Glu",
+          "plddt": 94.69,
+          "dist_to_pocket_center": 9.51,
+          "min_dist_to_cavity": 8.42,
+          "acidic": true
+        },
+        {
+          "residue": 316,
+          "resname": "Ala",
+          "plddt": 97.06,
+          "dist_to_pocket_center": 9.55,
+          "min_dist_to_cavity": 8.54,
+          "acidic": false
+        },
+        {
+          "residue": 386,
+          "resname": "Gly",
+          "plddt": 93.5,
+          "dist_to_pocket_center": 9.55,
+          "min_dist_to_cavity": 8.91,
+          "acidic": false
+        }
+      ],
+      "acidic_lining": [
+        {
+          "residue": 332,
+          "resname": "Asp",
+          "plddt": 97.62,
+          "dist_to_pocket_center": 8.53,
+          "min_dist_to_cavity": 8.29,
+          "acidic": true
+        },
+        {
+          "residue": 340,
+          "resname": "Asp",
+          "plddt": 82.88,
+          "dist_to_pocket_center": 8.83,
+          "min_dist_to_cavity": 7.84,
+          "acidic": true
+        },
+        {
+          "residue": 387,
+          "resname": "Glu",
+          "plddt": 94.69,
+          "dist_to_pocket_center": 9.51,
+          "min_dist_to_cavity": 8.42,
+          "acidic": true
+        }
+      ],
+      "putative_catalytic_candidates": []
+    },
+    {
+      "rank": 3,
+      "n_grid_points": 2,
+      "center_xyz": [
+        -24.394,
+        9.551,
+        17.096
+      ],
+      "n_lining_residues": 24,
+      "lining_residues": [
+        {
+          "residue": 520,
+          "resname": "Gly",
+          "plddt": 97.31,
+          "dist_to_pocket_center": 2.57,
+          "min_dist_to_cavity": 2.0,
+          "acidic": false
+        },
+        {
+          "residue": 531,
+          "resname": "Tyr",
+          "plddt": 96.25,
+          "dist_to_pocket_center": 3.21,
+          "min_dist_to_cavity": 3.28,
+          "acidic": false
+        },
+        {
+          "residue": 530,
+          "resname": "Arg",
+          "plddt": 95.5,
+          "dist_to_pocket_center": 4.11,
+          "min_dist_to_cavity": 3.63,
+          "acidic": false
+        },
+        {
+          "residue": 528,
+          "resname": "Thr",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 4.42,
+          "min_dist_to_cavity": 3.97,
+          "acidic": false
+        },
+        {
+          "residue": 519,
+          "resname": "His",
+          "plddt": 97.44,
+          "dist_to_pocket_center": 5.04,
+          "min_dist_to_cavity": 4.4,
+          "acidic": false
+        },
+        {
+          "residue": 521,
+          "resname": "Val",
+          "plddt": 97.5,
+          "dist_to_pocket_center": 5.17,
+          "min_dist_to_cavity": 4.92,
+          "acidic": false
+        },
+        {
+          "residue": 476,
+          "resname": "Thr",
+          "plddt": 97.75,
+          "dist_to_pocket_center": 5.27,
+          "min_dist_to_cavity": 5.29,
+          "acidic": false
+        },
+        {
+          "residue": 532,
+          "resname": "Gly",
+          "plddt": 91.88,
+          "dist_to_pocket_center": 5.51,
+          "min_dist_to_cavity": 5.48,
+          "acidic": false
+        },
+        {
+          "residue": 529,
+          "resname": "Gln",
+          "plddt": 96.5,
+          "dist_to_pocket_center": 5.72,
+          "min_dist_to_cavity": 5.1,
+          "acidic": false
+        },
+        {
+          "residue": 533,
+          "resname": "Asp",
+          "plddt": 91.69,
+          "dist_to_pocket_center": 5.99,
+          "min_dist_to_cavity": 5.53,
+          "acidic": true
+        },
+        {
+          "residue": 527,
+          "resname": "Phe",
+          "plddt": 98.38,
+          "dist_to_pocket_center": 6.12,
+          "min_dist_to_cavity": 6.09,
+          "acidic": false
+        },
+        {
+          "residue": 475,
+          "resname": "Phe",
+          "plddt": 97.19,
+          "dist_to_pocket_center": 6.92,
+          "min_dist_to_cavity": 6.71,
+          "acidic": false
+        },
+        {
+          "residue": 522,
+          "resname": "Asp",
+          "plddt": 96.12,
+          "dist_to_pocket_center": 7.0,
+          "min_dist_to_cavity": 7.01,
+          "acidic": true
+        },
+        {
+          "residue": 516,
+          "resname": "Ile",
+          "plddt": 98.12,
+          "dist_to_pocket_center": 7.03,
+          "min_dist_to_cavity": 6.42,
+          "acidic": false
+        },
+        {
+          "residue": 534,
+          "resname": "Glu",
+          "plddt": 93.12,
+          "dist_to_pocket_center": 7.38,
+          "min_dist_to_cavity": 6.9,
+          "acidic": true
+        },
+        {
+          "residue": 474,
+          "resname": "His",
+          "plddt": 96.56,
+          "dist_to_pocket_center": 7.56,
+          "min_dist_to_cavity": 7.53,
+          "acidic": false
+        },
+        {
+          "residue": 518,
+          "resname": "Glu",
+          "plddt": 96.88,
+          "dist_to_pocket_center": 8.24,
+          "min_dist_to_cavity": 7.57,
+          "acidic": true
+        },
+        {
+          "residue": 517,
+          "resname": "Leu",
+          "plddt": 97.5,
+          "dist_to_pocket_center": 8.34,
+          "min_dist_to_cavity": 7.72,
+          "acidic": false
+        },
+        {
+          "residue": 535,
+          "resname": "Ala",
+          "plddt": 95.62,
+          "dist_to_pocket_center": 8.6,
+          "min_dist_to_cavity": 7.95,
+          "acidic": false
+        },
+        {
+          "residue": 477,
+          "resname": "Ser",
+          "plddt": 96.75,
+          "dist_to_pocket_center": 8.85,
+          "min_dist_to_cavity": 8.76,
+          "acidic": false
+        },
+        {
+          "residue": 526,
+          "resname": "Val",
+          "plddt": 97.88,
+          "dist_to_pocket_center": 8.94,
+          "min_dist_to_cavity": 8.9,
+          "acidic": false
+        },
+        {
+          "residue": 536,
+          "resname": "Leu",
+          "plddt": 97.06,
+          "dist_to_pocket_center": 9.31,
+          "min_dist_to_cavity": 8.72,
+          "acidic": false
+        },
+        {
+          "residue": 479,
+          "resname": "Lys",
+          "plddt": 97.81,
+          "dist_to_pocket_center": 9.53,
+          "min_dist_to_cavity": 9.32,
+          "acidic": false
+        },
+        {
+          "residue": 515,
+          "resname": "Asp",
+          "plddt": 98.25,
+          "dist_to_pocket_center": 9.62,
+          "min_dist_to_cavity": 8.95,
+          "acidic": true
+        }
+      ],
+      "acidic_lining": [
+        {
+          "residue": 533,
+          "resname": "Asp",
+          "plddt": 91.69,
+          "dist_to_pocket_center": 5.99,
+          "min_dist_to_cavity": 5.53,
+          "acidic": true
+        },
+        {
+          "residue": 522,
+          "resname": "Asp",
+          "plddt": 96.12,
+          "dist_to_pocket_center": 7.0,
+          "min_dist_to_cavity": 7.01,
+          "acidic": true
+        },
+        {
+          "residue": 534,
+          "resname": "Glu",
+          "plddt": 93.12,
+          "dist_to_pocket_center": 7.38,
+          "min_dist_to_cavity": 6.9,
+          "acidic": true
+        },
+        {
+          "residue": 518,
+          "resname": "Glu",
+          "plddt": 96.88,
+          "dist_to_pocket_center": 8.24,
+          "min_dist_to_cavity": 7.57,
+          "acidic": true
+        },
+        {
+          "residue": 515,
+          "resname": "Asp",
+          "plddt": 98.25,
+          "dist_to_pocket_center": 9.62,
+          "min_dist_to_cavity": 8.95,
+          "acidic": true
+        }
+      ],
+      "putative_catalytic_candidates": [
+        {
+          "residue": 533,
+          "resname": "Asp",
+          "plddt": 91.69,
+          "dist_to_pocket_center": 5.99,
+          "min_dist_to_cavity": 5.53,
+          "acidic": true
+        },
+        {
+          "residue": 522,
+          "resname": "Asp",
+          "plddt": 96.12,
+          "dist_to_pocket_center": 7.0,
+          "min_dist_to_cavity": 7.01,
+          "acidic": true
+        },
+        {
+          "residue": 534,
+          "resname": "Glu",
+          "plddt": 93.12,
+          "dist_to_pocket_center": 7.38,
+          "min_dist_to_cavity": 6.9,
+          "acidic": true
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "n_grid_points": 1,
+      "center_xyz": [
+        -21.594,
+        -5.849,
+        21.996
+      ],
+      "n_lining_residues": 16,
+      "lining_residues": [
+        {
+          "residue": 553,
+          "resname": "Asp",
+          "plddt": 98.0,
+          "dist_to_pocket_center": 2.21,
+          "min_dist_to_cavity": 2.21,
+          "acidic": true
+        },
+        {
+          "residue": 552,
+          "resname": "Asp",
+          "plddt": 95.44,
+          "dist_to_pocket_center": 3.8,
+          "min_dist_to_cavity": 3.8,
+          "acidic": true
+        },
+        {
+          "residue": 556,
+          "resname": "Val",
+          "plddt": 98.31,
+          "dist_to_pocket_center": 3.82,
+          "min_dist_to_cavity": 3.82,
+          "acidic": false
+        },
+        {
+          "residue": 551,
+          "resname": "Pro",
+          "plddt": 95.69,
+          "dist_to_pocket_center": 3.9,
+          "min_dist_to_cavity": 3.9,
+          "acidic": false
+        },
+        {
+          "residue": 550,
+          "resname": "Pro",
+          "plddt": 97.19,
+          "dist_to_pocket_center": 4.7,
+          "min_dist_to_cavity": 4.7,
+          "acidic": false
+        },
+        {
+          "residue": 554,
+          "resname": "Pro",
+          "plddt": 97.81,
+          "dist_to_pocket_center": 4.83,
+          "min_dist_to_cavity": 4.83,
+          "acidic": false
+        },
+        {
+          "residue": 557,
+          "resname": "Arg",
+          "plddt": 98.25,
+          "dist_to_pocket_center": 5.23,
+          "min_dist_to_cavity": 5.23,
+          "acidic": false
+        },
+        {
+          "residue": 555,
+          "resname": "Arg",
+          "plddt": 98.06,
+          "dist_to_pocket_center": 5.44,
+          "min_dist_to_cavity": 5.44,
+          "acidic": false
+        },
+        {
+          "residue": 549,
+          "resname": "Leu",
+          "plddt": 97.62,
+          "dist_to_pocket_center": 5.63,
+          "min_dist_to_cavity": 5.63,
+          "acidic": false
+        },
+        {
+          "residue": 544,
+          "resname": "Val",
+          "plddt": 96.88,
+          "dist_to_pocket_center": 7.3,
+          "min_dist_to_cavity": 7.3,
+          "acidic": false
+        },
+        {
+          "residue": 558,
+          "resname": "Asn",
+          "plddt": 98.25,
+          "dist_to_pocket_center": 8.01,
+          "min_dist_to_cavity": 8.01,
+          "acidic": false
+        },
+        {
+          "residue": 559,
+          "resname": "Thr",
+          "plddt": 98.56,
+          "dist_to_pocket_center": 8.85,
+          "min_dist_to_cavity": 8.85,
+          "acidic": false
+        },
+        {
+          "residue": 543,
+          "resname": "Val",
+          "plddt": 97.56,
+          "dist_to_pocket_center": 8.99,
+          "min_dist_to_cavity": 8.99,
+          "acidic": false
+        },
+        {
+          "residue": 548,
+          "resname": "Phe",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 9.04,
+          "min_dist_to_cavity": 9.04,
+          "acidic": false
+        },
+        {
+          "residue": 547,
+          "resname": "Arg",
+          "plddt": 95.38,
+          "dist_to_pocket_center": 9.24,
+          "min_dist_to_cavity": 9.24,
+          "acidic": false
+        },
+        {
+          "residue": 560,
+          "resname": "Val",
+          "plddt": 98.56,
+          "dist_to_pocket_center": 9.36,
+          "min_dist_to_cavity": 9.36,
+          "acidic": false
+        }
+      ],
+      "acidic_lining": [
+        {
+          "residue": 553,
+          "resname": "Asp",
+          "plddt": 98.0,
+          "dist_to_pocket_center": 2.21,
+          "min_dist_to_cavity": 2.21,
+          "acidic": true
+        },
+        {
+          "residue": 552,
+          "resname": "Asp",
+          "plddt": 95.44,
+          "dist_to_pocket_center": 3.8,
+          "min_dist_to_cavity": 3.8,
+          "acidic": true
+        }
+      ],
+      "putative_catalytic_candidates": [
+        {
+          "residue": 553,
+          "resname": "Asp",
+          "plddt": 98.0,
+          "dist_to_pocket_center": 2.21,
+          "min_dist_to_cavity": 2.21,
+          "acidic": true
+        },
+        {
+          "residue": 552,
+          "resname": "Asp",
+          "plddt": 95.44,
+          "dist_to_pocket_center": 3.8,
+          "min_dist_to_cavity": 3.8,
+          "acidic": true
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "n_grid_points": 1,
+      "center_xyz": [
+        -18.794,
+        6.751,
+        6.596
+      ],
+      "n_lining_residues": 27,
+      "lining_residues": [
+        {
+          "residue": 576,
+          "resname": "Tyr",
+          "plddt": 94.62,
+          "dist_to_pocket_center": 3.34,
+          "min_dist_to_cavity": 3.34,
+          "acidic": false
+        },
+        {
+          "residue": 537,
+          "resname": "Asp",
+          "plddt": 97.31,
+          "dist_to_pocket_center": 3.53,
+          "min_dist_to_cavity": 3.53,
+          "acidic": true
+        },
+        {
+          "residue": 575,
+          "resname": "Arg",
+          "plddt": 95.0,
+          "dist_to_pocket_center": 3.55,
+          "min_dist_to_cavity": 3.55,
+          "acidic": false
+        },
+        {
+          "residue": 538,
+          "resname": "Ala",
+          "plddt": 97.75,
+          "dist_to_pocket_center": 5.03,
+          "min_dist_to_cavity": 5.03,
+          "acidic": false
+        },
+        {
+          "residue": 539,
+          "resname": "Ser",
+          "plddt": 96.5,
+          "dist_to_pocket_center": 6.09,
+          "min_dist_to_cavity": 6.09,
+          "acidic": false
+        },
+        {
+          "residue": 529,
+          "resname": "Gln",
+          "plddt": 96.5,
+          "dist_to_pocket_center": 6.54,
+          "min_dist_to_cavity": 6.54,
+          "acidic": false
+        },
+        {
+          "residue": 536,
+          "resname": "Leu",
+          "plddt": 97.06,
+          "dist_to_pocket_center": 6.6,
+          "min_dist_to_cavity": 6.6,
+          "acidic": false
+        },
+        {
+          "residue": 574,
+          "resname": "Leu",
+          "plddt": 95.88,
+          "dist_to_pocket_center": 6.9,
+          "min_dist_to_cavity": 6.9,
+          "acidic": false
+        },
+        {
+          "residue": 577,
+          "resname": "Arg",
+          "plddt": 92.75,
+          "dist_to_pocket_center": 7.06,
+          "min_dist_to_cavity": 7.06,
+          "acidic": false
+        },
+        {
+          "residue": 466,
+          "resname": "Trp",
+          "plddt": 93.19,
+          "dist_to_pocket_center": 7.15,
+          "min_dist_to_cavity": 7.15,
+          "acidic": false
+        },
+        {
+          "residue": 581,
+          "resname": "Thr",
+          "plddt": 85.0,
+          "dist_to_pocket_center": 8.05,
+          "min_dist_to_cavity": 8.05,
+          "acidic": false
+        },
+        {
+          "residue": 540,
+          "resname": "Leu",
+          "plddt": 98.12,
+          "dist_to_pocket_center": 8.33,
+          "min_dist_to_cavity": 8.33,
+          "acidic": false
+        },
+        {
+          "residue": 535,
+          "resname": "Ala",
+          "plddt": 95.62,
+          "dist_to_pocket_center": 8.45,
+          "min_dist_to_cavity": 8.45,
+          "acidic": false
+        },
+        {
+          "residue": 465,
+          "resname": "Ile",
+          "plddt": 93.88,
+          "dist_to_pocket_center": 8.62,
+          "min_dist_to_cavity": 8.62,
+          "acidic": false
+        },
+        {
+          "residue": 578,
+          "resname": "Val",
+          "plddt": 88.0,
+          "dist_to_pocket_center": 8.64,
+          "min_dist_to_cavity": 8.64,
+          "acidic": false
+        },
+        {
+          "residue": 567,
+          "resname": "Leu",
+          "plddt": 96.94,
+          "dist_to_pocket_center": 8.97,
+          "min_dist_to_cavity": 8.97,
+          "acidic": false
+        },
+        {
+          "residue": 595,
+          "resname": "Cys",
+          "plddt": 97.38,
+          "dist_to_pocket_center": 9.11,
+          "min_dist_to_cavity": 9.11,
+          "acidic": false
+        },
+        {
+          "residue": 464,
+          "resname": "Gly",
+          "plddt": 93.38,
+          "dist_to_pocket_center": 9.23,
+          "min_dist_to_cavity": 9.23,
+          "acidic": false
+        },
+        {
+          "residue": 528,
+          "resname": "Thr",
+          "plddt": 97.25,
+          "dist_to_pocket_center": 9.38,
+          "min_dist_to_cavity": 9.38,
+          "acidic": false
+        },
+        {
+          "residue": 573,
+          "resname": "Val",
+          "plddt": 96.94,
+          "dist_to_pocket_center": 9.51,
+          "min_dist_to_cavity": 9.51,
+          "acidic": false
+        },
+        {
+          "residue": 583,
+          "resname": "Asp",
+          "plddt": 85.06,
+          "dist_to_pocket_center": 9.51,
+          "min_dist_to_cavity": 9.51,
+          "acidic": true
+        },
+        {
+          "residue": 477,
+          "resname": "Ser",
+          "plddt": 96.75,
+          "dist_to_pocket_center": 9.52,
+          "min_dist_to_cavity": 9.52,
+          "acidic": false
+        },
+        {
+          "residue": 592,
+          "resname": "Phe",
+          "plddt": 94.38,
+          "dist_to_pocket_center": 9.64,
+          "min_dist_to_cavity": 9.64,
+          "acidic": false
+        },
+        {
+          "residue": 530,
+          "resname": "Arg",
+          "plddt": 95.5,
+          "dist_to_pocket_center": 9.73,
+          "min_dist_to_cavity": 9.73,
+          "acidic": false
+        },
+        {
+          "residue": 475,
+          "resname": "Phe",
+          "plddt": 97.19,
+          "dist_to_pocket_center": 9.76,
+          "min_dist_to_cavity": 9.76,
+          "acidic": false
+        },
+        {
+          "residue": 580,
+          "resname": "Glu",
+          "plddt": 87.81,
+          "dist_to_pocket_center": 9.85,
+          "min_dist_to_cavity": 9.85,
+          "acidic": true
+        },
+        {
+          "residue": 468,
+          "resname": "Val",
+          "plddt": 89.94,
+          "dist_to_pocket_center": 9.94,
+          "min_dist_to_cavity": 9.94,
+          "acidic": false
+        }
+      ],
+      "acidic_lining": [
+        {
+          "residue": 537,
+          "resname": "Asp",
+          "plddt": 97.31,
+          "dist_to_pocket_center": 3.53,
+          "min_dist_to_cavity": 3.53,
+          "acidic": true
+        },
+        {
+          "residue": 583,
+          "resname": "Asp",
+          "plddt": 85.06,
+          "dist_to_pocket_center": 9.51,
+          "min_dist_to_cavity": 9.51,
+          "acidic": true
+        },
+        {
+          "residue": 580,
+          "resname": "Glu",
+          "plddt": 87.81,
+          "dist_to_pocket_center": 9.85,
+          "min_dist_to_cavity": 9.85,
+          "acidic": true
+        }
+      ],
+      "putative_catalytic_candidates": [
+        {
+          "residue": 537,
+          "resname": "Asp",
+          "plddt": 97.31,
+          "dist_to_pocket_center": 3.53,
+          "min_dist_to_cavity": 3.53,
+          "acidic": true
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Not a substitute for fpocket/CASTp or experimental density.",
+    "Catalytic Glu/Asp list is geometric + acidic filter only; confirm vs GH15 templates.",
+    "AlphaFold side-chain placement near the pocket may be imperfect.",
+    "No MD was run in this phase."
+  ]
+}

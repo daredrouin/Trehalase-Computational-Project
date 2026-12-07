@@ -1,0 +1,217 @@
+{
+  "n_sequences": 20,
+  "fasta": "data/processed/orthologs_seed.fasta",
+  "table": "data/processed/orthologs_seed.tsv",
+  "broader_mycobacterial_dump": "data/raw/mycobacterial_trehalase_ec328.fasta",
+  "gh15_context": {
+    "focal_gene": "Rv2402",
+    "focal_uniprot": "P71741",
+    "cazy_family_note": "Mtb/Msm trehalases cluster with GH15-like bacterial trehalases (InterPro IPR011613; Pfam PF00723 Glyco_hydro_15 + PF19291 TREH_N). E. coli TreA/TreF are included as sequence outgroups and are not assumed GH15.",
+    "interpro_domains_P71741": {
+      "PF19291_TREH_N": [
+        52,
+        128
+      ],
+      "PF00723_GH15": [
+        292,
+        603
+      ],
+      "IPR011613_GH15_like": [
+        292,
+        603
+      ],
+      "IPR008928_six_hairpin_SF": [
+        262,
+        660
+      ]
+    },
+    "next_steps": [
+      "Align seed FASTA with MAFFT (L-INS-i).",
+      "Optionally expand from data/raw/mycobacterial_trehalase_ec328.fasta with CD-HIT.",
+      "Infer tree with IQ-TREE (LG+G or ModelFinder); annotate GH15 domain presence.",
+      "Map pocket lining / catalytic candidates onto MSA columns."
+    ]
+  },
+  "sequences": [
+    {
+      "accession": "P71741",
+      "entry_name": "TREH_MYCTU",
+      "gene": "Rv2402",
+      "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+      "length": 680,
+      "role": "focal",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0R0W9",
+      "entry_name": "TREH_MYCS2",
+      "gene": "MSMEG_4535",
+      "organism": "Mycolicibacterium smegmatis (strain ATCC 700084 / mc(2)155)",
+      "length": 668,
+      "role": "biochem_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A132PJP3",
+      "entry_name": "A0A132PJP3_9MYCO",
+      "gene": "AFM11_20545",
+      "organism": "Mycolicibacterium wolinskyi",
+      "length": 671,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A172UV01",
+      "entry_name": "A0A172UV01_9MYCO",
+      "gene": "A7U43_12590",
+      "organism": "Mycobacterium adipatum",
+      "length": 662,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1E3T5F2",
+      "entry_name": "A0A1E3T5F2_9MYCO",
+      "gene": "BHQ21_03650",
+      "organism": "Mycobacterium sherrisii",
+      "length": 679,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1E8Q2F8",
+      "entry_name": "A0A1E8Q2F8_9MYCO",
+      "gene": "BEL07_18565",
+      "organism": "Mycolicibacterium grossiae",
+      "length": 653,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1W9Z2G7",
+      "entry_name": "A0A1W9Z2G7_MYCBA",
+      "gene": "BST17_05280",
+      "organism": "Mycolicibacterium bacteremicum",
+      "length": 662,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1X0BXK6",
+      "entry_name": "A0A1X0BXK6_MYCCF",
+      "gene": "MCEL_02230",
+      "organism": "Mycolicibacterium celeriflavum",
+      "length": 678,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1X1SYA9",
+      "entry_name": "A0A1X1SYA9_9MYCO",
+      "gene": "MCNS_35710",
+      "organism": "Mycobacterium conspicuum",
+      "length": 691,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1X1YPY4",
+      "entry_name": "A0A1X1YPY4_9MYCO",
+      "gene": "AWC16_05625",
+      "organism": "Mycolicibacter longobardus",
+      "length": 683,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1X2AIX8",
+      "entry_name": "A0A1X2AIX8_9MYCO",
+      "gene": "AWB91_03915",
+      "organism": "Mycobacterium paraense",
+      "length": 683,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A1X2F6V6",
+      "entry_name": "A0A1X2F6V6_MYCSZ",
+      "gene": "AWC27_21195",
+      "organism": "Mycobacterium szulgai",
+      "length": 678,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A255DHQ2",
+      "entry_name": "A0A255DHQ2_9MYCO",
+      "gene": "CG716_16320",
+      "organism": "Mycolicibacterium sphagni",
+      "length": 670,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A2G8BGI1",
+      "entry_name": "A0A2G8BGI1_9MYCO",
+      "gene": "MHEC_17930",
+      "organism": "Mycobacterium heckeshornense",
+      "length": 667,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A2U3PDR0",
+      "entry_name": "A0A2U3PDR0_9MYCO",
+      "gene": "MNAB215_4020",
+      "organism": "Mycobacterium numidiamassiliense",
+      "length": 682,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A318HK30",
+      "entry_name": "A0A318HK30_9MYCO",
+      "gene": "C8E89_104189",
+      "organism": "Mycolicibacterium moriokaense",
+      "length": 680,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "A0A3E1HKU9",
+      "entry_name": "A0A3E1HKU9_9MYCO",
+      "gene": "MUBE_00150",
+      "organism": "Mycobacterium uberis",
+      "length": 682,
+      "role": "mycobacterial_ortholog",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "P13482",
+      "entry_name": "TREA_ECOLI",
+      "gene": "treA",
+      "organism": "Escherichia coli (strain K12)",
+      "length": 565,
+      "role": "outgroup",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "P62601",
+      "entry_name": "TREF_ECOLI",
+      "gene": "treF",
+      "organism": "Escherichia coli (strain K12)",
+      "length": 549,
+      "role": "outgroup",
+      "include_in_v1_msa": "yes"
+    },
+    {
+      "accession": "Q9I165",
+      "entry_name": "TREA_PSEAE",
+      "gene": "treA",
+      "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+      "length": 545,
+      "role": "outgroup",
+      "include_in_v1_msa": "yes"
+    }
+  ]
+}
