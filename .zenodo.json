@@ -1,0 +1,31 @@
+{
+  "title": "Computational characterization of Mycobacterium tuberculosis trehalase Rv2402 (Option A code and data freeze)",
+  "description": "Reproducible computational pipeline and datasets for a methods-style characterization of Mtb trehalase Rv2402 (UniProt P71741): AlphaFold QC, bacterial GH15-like catalytic mapping (Glu467 lead hypothesis; Asp340/Asp420 pocket lining only), ortholog phylogeny, and Vina docking of trehalose versus controls. No molecular dynamics. Corresponds to git tag option-a-v1.0.",
+  "upload_type": "software",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Drouin, Dare",
+      "affiliation": "University of California, Berkeley",
+      "orcid": ""
+    }
+  ],
+  "keywords": [
+    "Mycobacterium tuberculosis",
+    "trehalase",
+    "Rv2402",
+    "AlphaFold",
+    "GH15",
+    "molecular docking",
+    "methods note"
+  ],
+  "license": "mit",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/daredrouin/Trehalase-Computational-Project",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Replace empty ORCID and confirm affiliation before publishing the Zenodo record. Manuscript draft lives in the project store; cite this deposit from the preprint once the DOI is minted."
+}

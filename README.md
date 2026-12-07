@@ -49,9 +49,10 @@ pymol -cq scripts/visualize_pose.pml
 
 ### Archive / preprint hygiene
 
-- Pin analysis via git tag / Zenodo when depositing.
-- Cite `CITATION.md` + UniProt / AlphaFold / Carroll 2007.
-- Methods-note draft lives in the project store (`docs/option-a-methods-note-draft.md`).
+- Freeze tag: [`option-a-v1.0`](https://github.com/daredrouin/Trehalase-Computational-Project/releases/tag/option-a-v1.0) · release notes [`RELEASE_OPTION_A.md`](RELEASE_OPTION_A.md)
+- Zenodo metadata stub: [`.zenodo.json`](.zenodo.json) (mint DOI under Dare’s account)
+- Preprint pointer: [`docs/option-a-preprint.md`](docs/option-a-preprint.md)
+- Cite `CITATION.md` + UniProt / AlphaFold / Carroll 2007
 
 ## Option C — GlgE VS benchmark
 
