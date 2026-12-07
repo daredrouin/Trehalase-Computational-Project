@@ -1,0 +1,17 @@
+{
+  "n": 9,
+  "n_actives": 4,
+  "n_decoys": 5,
+  "EF_1pct": 2.25,
+  "EF_5pct": 2.25,
+  "EF_10pct": 2.25,
+  "ROC_AUC": 0.9500000000000001,
+  "BEDROC_alpha20_approx": 0.249712583932064,
+  "receptor": "4U31",
+  "mode": "smoke",
+  "caveats": [
+    "Smoke/stub run \u2014 not a published enrichment claim.",
+    "Actives are weak \u00b5M inhibitors / crystallographic binders.",
+    "Vina carbohydrate scoring is limited."
+  ]
+}

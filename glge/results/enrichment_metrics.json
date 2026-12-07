@@ -1,0 +1,13 @@
+{
+  "demo_random_baseline": {
+    "n": 84,
+    "n_actives": 4,
+    "n_decoys": 80,
+    "EF_1pct": 0.0,
+    "EF_5pct": 0.0,
+    "EF_10pct": 0.0,
+    "ROC_AUC": 0.21874999999999997,
+    "BEDROC_alpha20_approx": 3.301281164533443e-05
+  },
+  "note": "Replace with real docking scores"
+}

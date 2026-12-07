@@ -1,0 +1,10 @@
+id	label	activity_class	vina_kcal_mol	score
+MCP	1	published_inhibitor_uM	-7.387	7.387
+DDGIM	1	published_inhibitor_uM	-7.442	7.442
+MALTOSE	1	crystallographic_binder	-7.093	7.093
+GPM	1	active_fragment	-6.889	6.889
+DECOY_001	0	property_matched_decoy	-6.372	6.372
+DECOY_002	0	property_matched_decoy	-6.917	6.917
+DECOY_003	0	property_matched_decoy	-6.627	6.627
+DECOY_004	0	property_matched_decoy	-6.462	6.462
+DECOY_005	0	property_matched_decoy	-6.257	6.257

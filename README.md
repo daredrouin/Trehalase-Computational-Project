@@ -58,3 +58,7 @@ Methods-note draft (project store): awaiting Dare review on Glu467 vs Asp340/420
 - UniProt [P71741](https://www.uniprot.org/uniprotkb/P71741/entry) · MycoBrowser [Rv2402](https://mycobrowser.epfl.ch/genes/Rv2402) · AlphaFold [P71741](https://alphafold.ebi.ac.uk/entry/P71741)
 - Carroll et al., 2007 (mycobacterial trehalase enzymology)
 - PDB GH15 templates: 1GAI, 1AGM, 1DOG
+
+## Option C — GlgE VS benchmark
+
+See [`glge/README.md`](glge/README.md). Scaffold for an open docking/enrichment benchmark using published µM GlgE inhibitors (MCP, DDGIM) against Sco GlgEI-V279S (4U31) with Mtb cross-check structures.
